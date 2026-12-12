@@ -1,0 +1,162 @@
+{
+  "sessionId": "20261021T205330Z",
+  "project": "sample-app",
+  "environment": "perf-local",
+  "label": "smoke",
+  "commit": "7bba67d2",
+  "machine": "laptop",
+  "config": {
+    "project": "sample-app",
+    "defaultEnvironment": "perf-local",
+    "environments": {
+      "perf-local": {
+        "baseUrl": "https://localhost:45339",
+        "services": [
+          "http://localhost:45161",
+          "https://localhost:45366",
+          "https://localhost:45377",
+          "https://localhost:45374"
+        ]
+      },
+      "vs-local": {
+        "baseUrl": "https://localhost:44339",
+        "services": [
+          "http://localhost:17161",
+          "https://localhost:44366",
+          "https://localhost:44377",
+          "https://localhost:44374"
+        ]
+      }
+    },
+    "runs": 1,
+    "warmupRuns": 1,
+    "mode": "cold",
+    "timeoutMs": 60000,
+    "setup": {
+      "login": "journeys/login.ts",
+      "afterLogin": [
+        "/?TenantId=1&handler=ChangeTenant"
+      ]
+    },
+    "targets": {
+      "usable_p95_ms": 3000
+    },
+    "grafana": {
+      "url": "http://localhost:3000",
+      "tempoUid": "tempo",
+      "serverService": "sample-web"
+    },
+    "appRepoPath": "../app",
+    "journeys": [
+      {
+        "name": "details",
+        "type": "browser",
+        "file": "journeys/details.ts"
+      }
+    ],
+    "environment": "perf-local",
+    "baseUrl": "https://localhost:45339",
+    "services": [
+      "http://localhost:45161",
+      "https://localhost:45366",
+      "https://localhost:45377",
+      "https://localhost:45374"
+    ],
+    "label": "smoke",
+    "commit": "7bba67d2"
+  },
+  "summaries": [
+    {
+      "journey": "details",
+      "mode": "cold",
+      "stats": {
+        "count": 1,
+        "failed": 0,
+        "min": 10067,
+        "p50": 10067,
+        "p90": 10067,
+        "p95": 10067,
+        "max": 10067
+      },
+      "targetP95Ms": 3000,
+      "passed": false
+    }
+  ],
+  "runs": [
+    {
+      "journey": "details",
+      "mode": "cold",
+      "runNumber": 1,
+      "ok": true,
+      "usableMs": 10067,
+      "startedAt": "2026-10-21T20:54:06.807Z",
+      "endedAt": "2026-10-21T20:54:16.883Z",
+      "traceId": "444706a019c072b310946e9a9c11072a",
+      "steps": {
+        "server": 923,
+        "scripts": 422,
+        "connection": 24,
+        "data": 8700,
+        "unexplained": 0
+      },
+      "navigation": {
+        "ttfbMs": 923.3000000119209,
+        "responseEndMs": 924,
+        "domContentLoadedMs": 1345.0999999940395,
+        "loadMs": 1348.0999999940395
+      },
+      "slowestResources": [
+        {
+          "name": "https://localhost:45339/?handler=menu",
+          "durationMs": 323,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "https://third-party-b.example/script.js",
+          "durationMs": 292,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://third-party-b.example/script.js",
+          "durationMs": 230,
+          "initiatorType": "fetch"
+        },
+        {
+          "name": "https://localhost:45339/lib/font-awesome/webfonts/fa-solid-900.woff2",
+          "durationMs": 201,
+          "initiatorType": "css"
+        },
+        {
+          "name": "https://localhost:45339/pivot/pivot.css",
+          "durationMs": 191,
+          "initiatorType": "link"
+        },
+        {
+          "name": "https://localhost:45339/pivot/pvtScript.js",
+          "durationMs": 187,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:45339/pivot/pivotFlex.js",
+          "durationMs": 185,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:45339/lib/font-awesome/webfonts/fa-regular-400.woff2",
+          "durationMs": 181,
+          "initiatorType": "css"
+        },
+        {
+          "name": "https://localhost:45339/_framework/blazor.server.js",
+          "durationMs": 139,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:45339/pivot/pivot.js",
+          "durationMs": 137,
+          "initiatorType": "script"
+        }
+      ]
+    }
+  ]
+}

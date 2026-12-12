@@ -1,0 +1,162 @@
+{
+  "sessionId": "20261021T221136Z",
+  "project": "sample-app",
+  "environment": "perf-local",
+  "label": "smoke",
+  "commit": "7bba67d2",
+  "machine": "laptop",
+  "config": {
+    "project": "sample-app",
+    "defaultEnvironment": "perf-local",
+    "environments": {
+      "perf-local": {
+        "baseUrl": "https://localhost:45339",
+        "services": [
+          "http://localhost:45161",
+          "https://localhost:45366",
+          "https://localhost:45377",
+          "https://localhost:45374"
+        ]
+      },
+      "vs-local": {
+        "baseUrl": "https://localhost:44339",
+        "services": [
+          "http://localhost:17161",
+          "https://localhost:44366",
+          "https://localhost:44377",
+          "https://localhost:44374"
+        ]
+      }
+    },
+    "runs": 1,
+    "warmupRuns": 1,
+    "mode": "cold",
+    "timeoutMs": 60000,
+    "setup": {
+      "login": "journeys/login.ts",
+      "afterLogin": [
+        "/?TenantId=1&handler=ChangeTenant"
+      ]
+    },
+    "targets": {
+      "usable_p95_ms": 3000
+    },
+    "grafana": {
+      "url": "http://localhost:3000",
+      "tempoUid": "tempo",
+      "serverService": "sample-web"
+    },
+    "appRepoPath": "../app",
+    "journeys": [
+      {
+        "name": "grid",
+        "type": "browser",
+        "file": "journeys/grid.ts"
+      }
+    ],
+    "environment": "perf-local",
+    "baseUrl": "https://localhost:45339",
+    "services": [
+      "http://localhost:45161",
+      "https://localhost:45366",
+      "https://localhost:45377",
+      "https://localhost:45374"
+    ],
+    "label": "smoke",
+    "commit": "7bba67d2"
+  },
+  "summaries": [
+    {
+      "journey": "grid",
+      "mode": "cold",
+      "stats": {
+        "count": 1,
+        "failed": 0,
+        "min": 4393,
+        "p50": 4393,
+        "p90": 4393,
+        "p95": 4393,
+        "max": 4393
+      },
+      "targetP95Ms": 3000,
+      "passed": false
+    }
+  ],
+  "runs": [
+    {
+      "journey": "grid",
+      "mode": "cold",
+      "runNumber": 1,
+      "ok": true,
+      "usableMs": 4393,
+      "startedAt": "2026-10-21T22:12:11.175Z",
+      "endedAt": "2026-10-21T22:12:15.575Z",
+      "traceId": "672011a00364f0575f33c676a412bff0",
+      "steps": {
+        "server": 866,
+        "scripts": 273,
+        "connection": 0,
+        "data": 3256,
+        "unexplained": 0
+      },
+      "navigation": {
+        "ttfbMs": 866.1999999880791,
+        "responseEndMs": 867,
+        "domContentLoadedMs": 1138.9000000059605,
+        "loadMs": 1140.2999999821186
+      },
+      "slowestResources": [
+        {
+          "name": "https://localhost:45339/?handler=menu",
+          "durationMs": 318,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "https://third-party-b.example/script.js",
+          "durationMs": 205,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://cdn.jsdelivr.net/npm/summernote@0.9.1/dist/summernote-bs5.min.css",
+          "durationMs": 125,
+          "initiatorType": "link"
+        },
+        {
+          "name": "https://localhost:45339/_framework/blazor.server.js",
+          "durationMs": 106,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:45339/pivot/pivot.css",
+          "durationMs": 105,
+          "initiatorType": "link"
+        },
+        {
+          "name": "https://localhost:45339/pivot/pvtScript.js",
+          "durationMs": 101,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:45339/pivot/pivotFlex.js",
+          "durationMs": 94,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:45339/pivot/pivot.js",
+          "durationMs": 88,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:45339/js/RazorComponentMethods.js?v=KU0emQgvY8G5B5kE9tIh_uuelV2wTjfG3GSXey5MiMI",
+          "durationMs": 81,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://third-party-a.example/script.js",
+          "durationMs": 75,
+          "initiatorType": "script"
+        }
+      ]
+    }
+  ]
+}

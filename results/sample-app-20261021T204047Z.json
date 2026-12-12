@@ -1,0 +1,162 @@
+{
+  "sessionId": "20261021T204047Z",
+  "project": "sample-app",
+  "environment": "perf-local",
+  "label": "smoke",
+  "commit": "7bba67d2",
+  "machine": "laptop",
+  "config": {
+    "project": "sample-app",
+    "defaultEnvironment": "perf-local",
+    "environments": {
+      "perf-local": {
+        "baseUrl": "https://localhost:45339",
+        "services": [
+          "http://localhost:45161",
+          "https://localhost:45366",
+          "https://localhost:45377",
+          "https://localhost:45374"
+        ]
+      },
+      "vs-local": {
+        "baseUrl": "https://localhost:44339",
+        "services": [
+          "http://localhost:17161",
+          "https://localhost:44366",
+          "https://localhost:44377",
+          "https://localhost:44374"
+        ]
+      }
+    },
+    "runs": 1,
+    "warmupRuns": 1,
+    "mode": "cold",
+    "timeoutMs": 60000,
+    "setup": {
+      "login": "journeys/login.ts",
+      "afterLogin": [
+        "/?TenantId=1&handler=ChangeTenant"
+      ]
+    },
+    "targets": {
+      "usable_p95_ms": 3000
+    },
+    "grafana": {
+      "url": "http://localhost:3000",
+      "tempoUid": "tempo",
+      "serverService": "sample-web"
+    },
+    "appRepoPath": "../app",
+    "journeys": [
+      {
+        "name": "review",
+        "type": "browser",
+        "file": "journeys/review.ts"
+      }
+    ],
+    "environment": "perf-local",
+    "baseUrl": "https://localhost:45339",
+    "services": [
+      "http://localhost:45161",
+      "https://localhost:45366",
+      "https://localhost:45377",
+      "https://localhost:45374"
+    ],
+    "label": "smoke",
+    "commit": "7bba67d2"
+  },
+  "summaries": [
+    {
+      "journey": "review",
+      "mode": "cold",
+      "stats": {
+        "count": 1,
+        "failed": 0,
+        "min": 2418,
+        "p50": 2418,
+        "p90": 2418,
+        "p95": 2418,
+        "max": 2418
+      },
+      "targetP95Ms": 3000,
+      "passed": true
+    }
+  ],
+  "runs": [
+    {
+      "journey": "review",
+      "mode": "cold",
+      "runNumber": 1,
+      "ok": true,
+      "usableMs": 2418,
+      "startedAt": "2026-10-21T20:41:15.437Z",
+      "endedAt": "2026-10-21T20:41:17.867Z",
+      "traceId": "40f172aee4d58b54a78f7407f19f8565",
+      "steps": {
+        "server": 1001,
+        "scripts": 429,
+        "connection": 68,
+        "data": 920,
+        "unexplained": 1
+      },
+      "navigation": {
+        "ttfbMs": 1000.8000000119209,
+        "responseEndMs": 1001.7000000178814,
+        "domContentLoadedMs": 1429.4000000059605,
+        "loadMs": 1683.800000011921
+      },
+      "slowestResources": [
+        {
+          "name": "https://localhost:45339/?handler=menu",
+          "durationMs": 376,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "https://third-party-b.example/script.js",
+          "durationMs": 340,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:45339/pivot/pivot.js",
+          "durationMs": 270,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:45339/pivot/pvtScript.js",
+          "durationMs": 264,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:45339/pivot/pivot.css",
+          "durationMs": 264,
+          "initiatorType": "link"
+        },
+        {
+          "name": "https://localhost:45339/_framework/blazor.server.js",
+          "durationMs": 263,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:45339/pivot/pivotFlex.js",
+          "durationMs": 260,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:45339/js/RazorComponentMethods.js?v=KU0emQgvY8G5B5kE9tIh_uuelV2wTjfG3GSXey5MiMI",
+          "durationMs": 256,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:45339/js/redesign/app-richtext.js?v=hokWb68uUEh4MB66lYSvWexkUmZyWQJ9rj2O-cW2fYk",
+          "durationMs": 221,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:45339/?handler=menu",
+          "durationMs": 214,
+          "initiatorType": "xmlhttprequest"
+        }
+      ]
+    }
+  ]
+}

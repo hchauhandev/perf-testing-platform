@@ -1,0 +1,156 @@
+{
+  "sessionId": "20261021T203735Z",
+  "project": "sample-app",
+  "environment": "perf-local",
+  "label": "smoke",
+  "commit": "7bba67d2",
+  "machine": "laptop",
+  "config": {
+    "project": "sample-app",
+    "defaultEnvironment": "perf-local",
+    "environments": {
+      "perf-local": {
+        "baseUrl": "https://localhost:45339",
+        "services": [
+          "http://localhost:45161",
+          "https://localhost:45366",
+          "https://localhost:45377",
+          "https://localhost:45374"
+        ]
+      },
+      "vs-local": {
+        "baseUrl": "https://localhost:44339",
+        "services": [
+          "http://localhost:17161",
+          "https://localhost:44366",
+          "https://localhost:44377",
+          "https://localhost:44374"
+        ]
+      }
+    },
+    "runs": 1,
+    "warmupRuns": 1,
+    "mode": "cold",
+    "timeoutMs": 60000,
+    "setup": {
+      "login": "journeys/login.ts",
+      "afterLogin": [
+        "/?TenantId=1&handler=ChangeTenant"
+      ]
+    },
+    "targets": {
+      "usable_p95_ms": 3000
+    },
+    "grafana": {
+      "url": "http://localhost:3000",
+      "tempoUid": "tempo",
+      "serverService": "sample-web"
+    },
+    "appRepoPath": "../app",
+    "journeys": [
+      {
+        "name": "details",
+        "type": "browser",
+        "file": "journeys/details.ts"
+      }
+    ],
+    "environment": "perf-local",
+    "baseUrl": "https://localhost:45339",
+    "services": [
+      "http://localhost:45161",
+      "https://localhost:45366",
+      "https://localhost:45377",
+      "https://localhost:45374"
+    ],
+    "label": "smoke",
+    "commit": "7bba67d2"
+  },
+  "summaries": [
+    {
+      "journey": "details",
+      "mode": "cold",
+      "stats": {
+        "count": 0,
+        "failed": 1,
+        "min": null,
+        "p50": null,
+        "p90": null,
+        "p95": null,
+        "max": null
+      },
+      "targetP95Ms": 3000,
+      "passed": false
+    }
+  ],
+  "runs": [
+    {
+      "journey": "details",
+      "mode": "cold",
+      "runNumber": 1,
+      "ok": false,
+      "usableMs": null,
+      "error": "locator.waitFor: Timeout 60000ms exceeded.",
+      "startedAt": "2026-10-21T20:39:01.644Z",
+      "endedAt": "2026-10-21T20:40:02.631Z",
+      "traceId": "ab53161d41507e9e033a27d2b9f577f7",
+      "navigation": {
+        "ttfbMs": 963,
+        "responseEndMs": 964,
+        "domContentLoadedMs": 1317.7999999821186,
+        "loadMs": 1363.0999999940395
+      },
+      "slowestResources": [
+        {
+          "name": "https://third-party-b.example/script.js",
+          "durationMs": 460,
+          "initiatorType": "fetch"
+        },
+        {
+          "name": "https://localhost:45339/?handler=menu",
+          "durationMs": 348,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "https://third-party-b.example/script.js",
+          "durationMs": 332,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:45339/lib/font-awesome/webfonts/fa-solid-900.woff2",
+          "durationMs": 203,
+          "initiatorType": "css"
+        },
+        {
+          "name": "https://localhost:45339/lib/font-awesome/webfonts/fa-regular-400.woff2",
+          "durationMs": 202,
+          "initiatorType": "css"
+        },
+        {
+          "name": "https://localhost:45339/pivot/pivot.css",
+          "durationMs": 156,
+          "initiatorType": "link"
+        },
+        {
+          "name": "https://localhost:45339/pivot/pvtScript.js",
+          "durationMs": 155,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:45339/pivot/pivotFlex.js",
+          "durationMs": 149,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:45339/pivot/pivot.js",
+          "durationMs": 138,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://third-party-a.example/script.js",
+          "durationMs": 137,
+          "initiatorType": "script"
+        }
+      ]
+    }
+  ]
+}

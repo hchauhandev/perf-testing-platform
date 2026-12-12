@@ -1,0 +1,162 @@
+{
+  "sessionId": "20261021T221346Z",
+  "project": "sample-app",
+  "environment": "perf-local",
+  "label": "smoke",
+  "commit": "7bba67d2",
+  "machine": "laptop",
+  "config": {
+    "project": "sample-app",
+    "defaultEnvironment": "perf-local",
+    "environments": {
+      "perf-local": {
+        "baseUrl": "https://localhost:45339",
+        "services": [
+          "http://localhost:45161",
+          "https://localhost:45366",
+          "https://localhost:45377",
+          "https://localhost:45374"
+        ]
+      },
+      "vs-local": {
+        "baseUrl": "https://localhost:44339",
+        "services": [
+          "http://localhost:17161",
+          "https://localhost:44366",
+          "https://localhost:44377",
+          "https://localhost:44374"
+        ]
+      }
+    },
+    "runs": 1,
+    "warmupRuns": 1,
+    "mode": "cold",
+    "timeoutMs": 60000,
+    "setup": {
+      "login": "journeys/login.ts",
+      "afterLogin": [
+        "/?TenantId=1&handler=ChangeTenant"
+      ]
+    },
+    "targets": {
+      "usable_p95_ms": 3000
+    },
+    "grafana": {
+      "url": "http://localhost:3000",
+      "tempoUid": "tempo",
+      "serverService": "sample-web"
+    },
+    "appRepoPath": "../app",
+    "journeys": [
+      {
+        "name": "review",
+        "type": "browser",
+        "file": "journeys/review.ts"
+      }
+    ],
+    "environment": "perf-local",
+    "baseUrl": "https://localhost:45339",
+    "services": [
+      "http://localhost:45161",
+      "https://localhost:45366",
+      "https://localhost:45377",
+      "https://localhost:45374"
+    ],
+    "label": "smoke",
+    "commit": "7bba67d2"
+  },
+  "summaries": [
+    {
+      "journey": "review",
+      "mode": "cold",
+      "stats": {
+        "count": 1,
+        "failed": 0,
+        "min": 1642,
+        "p50": 1642,
+        "p90": 1642,
+        "p95": 1642,
+        "max": 1642
+      },
+      "targetP95Ms": 3000,
+      "passed": true
+    }
+  ],
+  "runs": [
+    {
+      "journey": "review",
+      "mode": "cold",
+      "runNumber": 1,
+      "ok": true,
+      "usableMs": 1642,
+      "startedAt": "2026-10-21T22:14:15.422Z",
+      "endedAt": "2026-10-21T22:14:17.073Z",
+      "traceId": "af5bd8f3c5b0810f2abfd480ea43a40a",
+      "steps": {
+        "server": 914,
+        "scripts": 422,
+        "connection": 5,
+        "data": 299,
+        "unexplained": 2
+      },
+      "navigation": {
+        "ttfbMs": 914,
+        "responseEndMs": 914.6999999880791,
+        "domContentLoadedMs": 1336.300000011921,
+        "loadMs": 1338.300000011921
+      },
+      "slowestResources": [
+        {
+          "name": "https://third-party-b.example/script.js",
+          "durationMs": 314,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:45339/pivot/pivot.css",
+          "durationMs": 257,
+          "initiatorType": "link"
+        },
+        {
+          "name": "https://localhost:45339/pivot/pvtScript.js",
+          "durationMs": 254,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:45339/pivot/pivotFlex.js",
+          "durationMs": 250,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:45339/pivot/pivot.js",
+          "durationMs": 250,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:45339/js/RazorComponentMethods.js?v=KU0emQgvY8G5B5kE9tIh_uuelV2wTjfG3GSXey5MiMI",
+          "durationMs": 249,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:45339/_framework/blazor.server.js",
+          "durationMs": 228,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:45339/js/redesign/app-richtext.js?v=hokWb68uUEh4MB66lYSvWexkUmZyWQJ9rj2O-cW2fYk",
+          "durationMs": 166,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://third-party-a.example/script.js",
+          "durationMs": 154,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://cdn.jsdelivr.net/npm/summernote@0.9.1/dist/summernote-bs5.min.css",
+          "durationMs": 142,
+          "initiatorType": "link"
+        }
+      ]
+    }
+  ]
+}

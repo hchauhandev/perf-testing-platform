@@ -1,0 +1,1421 @@
+{
+  "sessionId": "20261013T121156Z",
+  "project": "sample-app",
+  "machine": "laptop",
+  "appCommit": "00200b47",
+  "config": {
+    "project": "sample-app",
+    "baseUrl": "https://localhost:44339",
+    "runs": 20,
+    "warmupRuns": 1,
+    "mode": "cold",
+    "timeoutMs": 60000,
+    "setup": {
+      "login": "journeys/login.ts",
+      "afterLogin": [
+        "/?TenantId=1&handler=ChangeTenant"
+      ]
+    },
+    "services": [
+      "http://localhost:17161",
+      "https://localhost:44366",
+      "https://localhost:44377",
+      "https://localhost:44374"
+    ],
+    "targets": {
+      "usable_p95_ms": 3000
+    },
+    "grafana": {
+      "url": "http://localhost:3000",
+      "tempoUid": "tempo",
+      "serverService": "sample-web"
+    },
+    "appRepoPath": "../app",
+    "journeys": [
+      {
+        "name": "summary",
+        "type": "browser",
+        "file": "journeys/summary.ts"
+      }
+    ]
+  },
+  "summaries": [
+    {
+      "journey": "summary",
+      "mode": "cold",
+      "stats": {
+        "count": 20,
+        "failed": 0,
+        "min": 7389,
+        "p50": 8008,
+        "p90": 8691,
+        "p95": 8826,
+        "max": 9694
+      },
+      "targetP95Ms": 3000,
+      "passed": false
+    }
+  ],
+  "runs": [
+    {
+      "journey": "summary",
+      "mode": "cold",
+      "runNumber": 1,
+      "ok": true,
+      "usableMs": 8826,
+      "startedAt": "2026-10-13T12:12:45.095Z",
+      "endedAt": "2026-10-13T12:12:53.921Z",
+      "traceId": "7503b69edd26605b8d9d5e4bf91b8353",
+      "navigation": {
+        "ttfbMs": 4321.900000095367,
+        "responseEndMs": 4364.400000095367,
+        "domContentLoadedMs": 4622.200000047684,
+        "loadMs": 4785.5
+      },
+      "slowestResources": [
+        {
+          "name": "https://third-party-b.example/script.js",
+          "durationMs": 466,
+          "initiatorType": "fetch"
+        },
+        {
+          "name": "https://localhost:44339/?handler=menu",
+          "durationMs": 329,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "https://localhost:44339/_vs/browserLink",
+          "durationMs": 296,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://third-party-b.example/script.js",
+          "durationMs": 254,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:44339/js/RazorComponentMethods.js?v=KU0emQgvY8G5B5kE9tIh_uuelV2wTjfG3GSXey5MiMI",
+          "durationMs": 237,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:44339/pivot/pivotFlex.js",
+          "durationMs": 235,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://third-party-a.example/script.js",
+          "durationMs": 187,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:44339/pivot/pvtScript.js",
+          "durationMs": 177,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:44339/pivot/pivot.js",
+          "durationMs": 175,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:44339/_framework/aspnetcore-browser-refresh.js",
+          "durationMs": 171,
+          "initiatorType": "script"
+        }
+      ]
+    },
+    {
+      "journey": "summary",
+      "mode": "cold",
+      "runNumber": 2,
+      "ok": true,
+      "usableMs": 8645,
+      "startedAt": "2026-10-13T12:12:54.110Z",
+      "endedAt": "2026-10-13T12:13:02.755Z",
+      "traceId": "7d917d34c7bde98abd6e0e0e978fafda",
+      "navigation": {
+        "ttfbMs": 4670.900000095367,
+        "responseEndMs": 4682.700000047684,
+        "domContentLoadedMs": 4873.5,
+        "loadMs": 5061.700000047684
+      },
+      "slowestResources": [
+        {
+          "name": "https://localhost:44339/?handler=menu",
+          "durationMs": 382,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "https://third-party-b.example/script.js",
+          "durationMs": 183,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://third-party-a.example/script.js",
+          "durationMs": 163,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:44339/_vs/browserLink",
+          "durationMs": 155,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:44339/_framework/aspnetcore-browser-refresh.js",
+          "durationMs": 140,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://third-party-a.example/script.js",
+          "durationMs": 130,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:44339/js/TaskComponent.js",
+          "durationMs": 124,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:44339/pivot/pivot.css",
+          "durationMs": 114,
+          "initiatorType": "link"
+        },
+        {
+          "name": "https://localhost:44339/pivot/pvtScript.js",
+          "durationMs": 109,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:44339/pivot/pivotFlex.js",
+          "durationMs": 107,
+          "initiatorType": "script"
+        }
+      ]
+    },
+    {
+      "journey": "summary",
+      "mode": "cold",
+      "runNumber": 3,
+      "ok": true,
+      "usableMs": 8040,
+      "startedAt": "2026-10-13T12:13:03.066Z",
+      "endedAt": "2026-10-13T12:13:11.106Z",
+      "traceId": "42b2bc9330dd691319d24cd7c1e2bbd1",
+      "navigation": {
+        "ttfbMs": 4528,
+        "responseEndMs": 4564.200000047684,
+        "domContentLoadedMs": 4871.5,
+        "loadMs": 5504.200000047684
+      },
+      "slowestResources": [
+        {
+          "name": "https://third-party-a.example/script.js",
+          "durationMs": 614,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:44339/?handler=menu",
+          "durationMs": 370,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "https://third-party-b.example/script.js",
+          "durationMs": 299,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:44339/_vs/browserLink",
+          "durationMs": 185,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://third-party-b.example/script.js",
+          "durationMs": 160,
+          "initiatorType": "fetch"
+        },
+        {
+          "name": "https://localhost:44339/js/TaskComponent.js",
+          "durationMs": 142,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:44339/_framework/aspnetcore-browser-refresh.js",
+          "durationMs": 142,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:44339/pivot/pivot.css",
+          "durationMs": 141,
+          "initiatorType": "link"
+        },
+        {
+          "name": "https://localhost:44339/pivot/pvtScript.js",
+          "durationMs": 139,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://third-party-a.example/script.js",
+          "durationMs": 139,
+          "initiatorType": "script"
+        }
+      ]
+    },
+    {
+      "journey": "summary",
+      "mode": "cold",
+      "runNumber": 4,
+      "ok": true,
+      "usableMs": 8160,
+      "startedAt": "2026-10-13T12:13:11.334Z",
+      "endedAt": "2026-10-13T12:13:19.493Z",
+      "traceId": "30f9da97d6923983a4bc3085cf86677b",
+      "navigation": {
+        "ttfbMs": 4203.900000095367,
+        "responseEndMs": 4213.700000047684,
+        "domContentLoadedMs": 4436.700000047684,
+        "loadMs": 4673.799999952316
+      },
+      "slowestResources": [
+        {
+          "name": "https://localhost:44339/?handler=menu",
+          "durationMs": 379,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "https://third-party-a.example/script.js",
+          "durationMs": 203,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://third-party-b.example/script.js",
+          "durationMs": 190,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:44339/?handler=menu",
+          "durationMs": 165,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "https://third-party-b.example/script.js",
+          "durationMs": 164,
+          "initiatorType": "fetch"
+        },
+        {
+          "name": "https://localhost:44339/_vs/browserLink",
+          "durationMs": 158,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://third-party-a.example/script.js",
+          "durationMs": 147,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:44339/_framework/aspnetcore-browser-refresh.js",
+          "durationMs": 123,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:44339/js/TaskComponent.js",
+          "durationMs": 118,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:44339/pivot/pivot.css",
+          "durationMs": 113,
+          "initiatorType": "link"
+        }
+      ]
+    },
+    {
+      "journey": "summary",
+      "mode": "cold",
+      "runNumber": 5,
+      "ok": true,
+      "usableMs": 8108,
+      "startedAt": "2026-10-13T12:13:19.699Z",
+      "endedAt": "2026-10-13T12:13:27.807Z",
+      "traceId": "cb1ef22003ed45970987c982b1e2c177",
+      "navigation": {
+        "ttfbMs": 4001.4000000953674,
+        "responseEndMs": 4005.5,
+        "domContentLoadedMs": 4334.100000143051,
+        "loadMs": 5405.600000143051
+      },
+      "slowestResources": [
+        {
+          "name": "https://third-party-a.example/script.js",
+          "durationMs": 1089,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:44339/?handler=menu",
+          "durationMs": 528,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "https://third-party-b.example/script.js",
+          "durationMs": 281,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:44339/_vs/browserLink",
+          "durationMs": 199,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://third-party-a.example/script.js",
+          "durationMs": 176,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:44339/_framework/aspnetcore-browser-refresh.js",
+          "durationMs": 174,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:44339/js/TaskComponent.js",
+          "durationMs": 163,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:44339/pivot/pivot.css",
+          "durationMs": 162,
+          "initiatorType": "link"
+        },
+        {
+          "name": "https://localhost:44339/pivot/pvtScript.js",
+          "durationMs": 152,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:44339/pivot/pivotFlex.js",
+          "durationMs": 150,
+          "initiatorType": "script"
+        }
+      ]
+    },
+    {
+      "journey": "summary",
+      "mode": "cold",
+      "runNumber": 6,
+      "ok": true,
+      "usableMs": 8218,
+      "startedAt": "2026-10-13T12:13:28.001Z",
+      "endedAt": "2026-10-13T12:13:36.219Z",
+      "traceId": "0e54798373fc3402eff4a92491ca881b",
+      "navigation": {
+        "ttfbMs": 4268.099999904633,
+        "responseEndMs": 4285.700000047684,
+        "domContentLoadedMs": 4586.399999856949,
+        "loadMs": 4815.399999856949
+      },
+      "slowestResources": [
+        {
+          "name": "https://localhost:44339/?handler=menu",
+          "durationMs": 561,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "https://third-party-b.example/script.js",
+          "durationMs": 288,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:44339/_vs/browserLink",
+          "durationMs": 284,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:44339/_framework/blazor.server.js",
+          "durationMs": 274,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://third-party-a.example/script.js",
+          "durationMs": 266,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:44339/_framework/aspnetcore-browser-refresh.js",
+          "durationMs": 260,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:44339/pivot/pivot.css",
+          "durationMs": 259,
+          "initiatorType": "link"
+        },
+        {
+          "name": "https://localhost:44339/pivot/pvtScript.js",
+          "durationMs": 258,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:44339/pivot/pivotFlex.js",
+          "durationMs": 256,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:44339/js/RazorComponentMethods.js?v=KU0emQgvY8G5B5kE9tIh_uuelV2wTjfG3GSXey5MiMI",
+          "durationMs": 251,
+          "initiatorType": "script"
+        }
+      ]
+    },
+    {
+      "journey": "summary",
+      "mode": "cold",
+      "runNumber": 7,
+      "ok": true,
+      "usableMs": 8691,
+      "startedAt": "2026-10-13T12:13:36.458Z",
+      "endedAt": "2026-10-13T12:13:45.149Z",
+      "traceId": "008db73d0ca3dca06d3486c241450641",
+      "navigation": {
+        "ttfbMs": 4238.799999952316,
+        "responseEndMs": 4266.900000095367,
+        "domContentLoadedMs": 4511,
+        "loadMs": 4682.100000143051
+      },
+      "slowestResources": [
+        {
+          "name": "https://localhost:44339/?handler=menu",
+          "durationMs": 374,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "https://third-party-b.example/script.js",
+          "durationMs": 230,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://third-party-a.example/script.js",
+          "durationMs": 205,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:44339/pivot/pivot.css",
+          "durationMs": 168,
+          "initiatorType": "link"
+        },
+        {
+          "name": "https://localhost:44339/_vs/browserLink",
+          "durationMs": 165,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:44339/pivot/pivot.js",
+          "durationMs": 151,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://third-party-b.example/script.js",
+          "durationMs": 148,
+          "initiatorType": "fetch"
+        },
+        {
+          "name": "https://localhost:44339/_framework/aspnetcore-browser-refresh.js",
+          "durationMs": 141,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://third-party-a.example/script.js",
+          "durationMs": 141,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:44339/js/TaskComponent.js",
+          "durationMs": 141,
+          "initiatorType": "script"
+        }
+      ]
+    },
+    {
+      "journey": "summary",
+      "mode": "cold",
+      "runNumber": 8,
+      "ok": true,
+      "usableMs": 8036,
+      "startedAt": "2026-10-13T12:13:45.321Z",
+      "endedAt": "2026-10-13T12:13:53.356Z",
+      "traceId": "59a1666af0dbe0ca3b7f612416c0c7ba",
+      "navigation": {
+        "ttfbMs": 3999.2000000476837,
+        "responseEndMs": 4000.5,
+        "domContentLoadedMs": 4276.100000143051,
+        "loadMs": 4392.700000047684
+      },
+      "slowestResources": [
+        {
+          "name": "https://localhost:44339/?handler=menu",
+          "durationMs": 356,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "https://third-party-b.example/script.js",
+          "durationMs": 211,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:44339/_vs/browserLink",
+          "durationMs": 188,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://third-party-a.example/script.js",
+          "durationMs": 171,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://third-party-a.example/script.js",
+          "durationMs": 136,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:44339/_framework/aspnetcore-browser-refresh.js",
+          "durationMs": 130,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://cdn.jsdelivr.net/npm/summernote@0.9.1/dist/summernote-bs5.min.css",
+          "durationMs": 119,
+          "initiatorType": "link"
+        },
+        {
+          "name": "https://localhost:44339/js/TaskComponent.js",
+          "durationMs": 118,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:44339/pivot/pivot.css",
+          "durationMs": 117,
+          "initiatorType": "link"
+        },
+        {
+          "name": "https://localhost:44339/pivot/pvtScript.js",
+          "durationMs": 111,
+          "initiatorType": "script"
+        }
+      ]
+    },
+    {
+      "journey": "summary",
+      "mode": "cold",
+      "runNumber": 9,
+      "ok": true,
+      "usableMs": 7652,
+      "startedAt": "2026-10-13T12:13:53.566Z",
+      "endedAt": "2026-10-13T12:14:01.218Z",
+      "traceId": "d48762543fad2effe225ac12a3bc1cfc",
+      "navigation": {
+        "ttfbMs": 4005.7999999523163,
+        "responseEndMs": 4012.5999999046326,
+        "domContentLoadedMs": 4457.299999952316,
+        "loadMs": 4960.899999856949
+      },
+      "slowestResources": [
+        {
+          "name": "https://third-party-a.example/script.js",
+          "durationMs": 418,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://third-party-a.example/script.js",
+          "durationMs": 370,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:44339/?handler=menu",
+          "durationMs": 364,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "https://localhost:44339/_vs/browserLink",
+          "durationMs": 332,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://third-party-b.example/script.js",
+          "durationMs": 332,
+          "initiatorType": "fetch"
+        },
+        {
+          "name": "https://third-party-b.example/script.js",
+          "durationMs": 321,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:44339/_framework/aspnetcore-browser-refresh.js",
+          "durationMs": 248,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:44339/js/TaskComponent.js",
+          "durationMs": 239,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:44339/pivot/pivot.css",
+          "durationMs": 228,
+          "initiatorType": "link"
+        },
+        {
+          "name": "https://localhost:44339/pivot/pvtScript.js",
+          "durationMs": 228,
+          "initiatorType": "script"
+        }
+      ]
+    },
+    {
+      "journey": "summary",
+      "mode": "cold",
+      "runNumber": 10,
+      "ok": true,
+      "usableMs": 7810,
+      "startedAt": "2026-10-13T12:14:01.439Z",
+      "endedAt": "2026-10-13T12:14:09.249Z",
+      "traceId": "69b1935c3873cf609cdee59a01d5234a",
+      "navigation": {
+        "ttfbMs": 3874.2999999523163,
+        "responseEndMs": 3877.5,
+        "domContentLoadedMs": 4923.899999856949,
+        "loadMs": 5137.599999904633
+      },
+      "slowestResources": [
+        {
+          "name": "https://third-party-a.example/script.js",
+          "durationMs": 949,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:44339/?handler=menu",
+          "durationMs": 480,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "https://third-party-b.example/script.js",
+          "durationMs": 212,
+          "initiatorType": "fetch"
+        },
+        {
+          "name": "https://third-party-a.example/script.js",
+          "durationMs": 202,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:44339/_vs/browserLink",
+          "durationMs": 201,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://third-party-b.example/script.js",
+          "durationMs": 187,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://cdn.jsdelivr.net/npm/summernote@0.9.1/dist/summernote-bs5.min.css",
+          "durationMs": 119,
+          "initiatorType": "link"
+        },
+        {
+          "name": "https://localhost:44339/_framework/aspnetcore-browser-refresh.js",
+          "durationMs": 93,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:44339/lib/font-awesome/webfonts/fa-solid-900.woff2",
+          "durationMs": 93,
+          "initiatorType": "css"
+        },
+        {
+          "name": "https://localhost:44339/js/TaskComponent.js",
+          "durationMs": 88,
+          "initiatorType": "script"
+        }
+      ]
+    },
+    {
+      "journey": "summary",
+      "mode": "cold",
+      "runNumber": 11,
+      "ok": true,
+      "usableMs": 7461,
+      "startedAt": "2026-10-13T12:14:09.428Z",
+      "endedAt": "2026-10-13T12:14:16.889Z",
+      "traceId": "0a759f68c83478285aff67313bc9ad52",
+      "navigation": {
+        "ttfbMs": 4024.2999999523163,
+        "responseEndMs": 4027,
+        "domContentLoadedMs": 4244.5,
+        "loadMs": 4825.299999952316
+      },
+      "slowestResources": [
+        {
+          "name": "https://localhost:44339/?handler=menu",
+          "durationMs": 513,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "https://third-party-a.example/script.js",
+          "durationMs": 333,
+          "initiatorType": "link"
+        },
+        {
+          "name": "https://third-party-a.example/script.js",
+          "durationMs": 213,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:44339/_vs/browserLink",
+          "durationMs": 172,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://third-party-b.example/script.js",
+          "durationMs": 169,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://third-party-a.example/script.js",
+          "durationMs": 155,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:44339/_framework/aspnetcore-browser-refresh.js",
+          "durationMs": 115,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://third-party-b.example/script.js",
+          "durationMs": 111,
+          "initiatorType": "fetch"
+        },
+        {
+          "name": "https://localhost:44339/js/TaskComponent.js",
+          "durationMs": 108,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:44339/pivot/pivot.css",
+          "durationMs": 101,
+          "initiatorType": "link"
+        }
+      ]
+    },
+    {
+      "journey": "summary",
+      "mode": "cold",
+      "runNumber": 12,
+      "ok": true,
+      "usableMs": 7540,
+      "startedAt": "2026-10-13T12:14:17.144Z",
+      "endedAt": "2026-10-13T12:14:24.685Z",
+      "traceId": "b088f1152aa30138a30e7e723f82d16c",
+      "navigation": {
+        "ttfbMs": 3846.5,
+        "responseEndMs": 3865.2999999523163,
+        "domContentLoadedMs": 4334.599999904633,
+        "loadMs": 4775.099999904633
+      },
+      "slowestResources": [
+        {
+          "name": "https://localhost:44339/?handler=menu",
+          "durationMs": 422,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "https://third-party-b.example/script.js",
+          "durationMs": 395,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://third-party-a.example/script.js",
+          "durationMs": 376,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:44339/_vs/browserLink",
+          "durationMs": 302,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:44339/_framework/aspnetcore-browser-refresh.js",
+          "durationMs": 298,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:44339/js/TaskComponent.js",
+          "durationMs": 298,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:44339/pivot/pivot.css",
+          "durationMs": 268,
+          "initiatorType": "link"
+        },
+        {
+          "name": "https://localhost:44339/pivot/pvtScript.js",
+          "durationMs": 258,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:44339/pivot/pivotFlex.js",
+          "durationMs": 220,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://third-party-a.example/script.js",
+          "durationMs": 187,
+          "initiatorType": "link"
+        }
+      ]
+    },
+    {
+      "journey": "summary",
+      "mode": "cold",
+      "runNumber": 13,
+      "ok": true,
+      "usableMs": 7993,
+      "startedAt": "2026-10-13T12:14:24.919Z",
+      "endedAt": "2026-10-13T12:14:32.912Z",
+      "traceId": "5be9351a8ff4363f11b7ff8b3d7f4546",
+      "navigation": {
+        "ttfbMs": 3956.5,
+        "responseEndMs": 3957.399999856949,
+        "domContentLoadedMs": 4117.700000047684,
+        "loadMs": 4286.099999904633
+      },
+      "slowestResources": [
+        {
+          "name": "https://localhost:44339/?handler=menu",
+          "durationMs": 442,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "https://third-party-a.example/script.js",
+          "durationMs": 156,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://third-party-b.example/script.js",
+          "durationMs": 123,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://third-party-b.example/script.js",
+          "durationMs": 109,
+          "initiatorType": "fetch"
+        },
+        {
+          "name": "https://localhost:44339/_vs/browserLink",
+          "durationMs": 102,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:44339/_framework/aspnetcore-browser-refresh.js",
+          "durationMs": 91,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://third-party-a.example/script.js",
+          "durationMs": 79,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:44339/js/TaskComponent.js",
+          "durationMs": 78,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:44339/pivot/pivot.css",
+          "durationMs": 73,
+          "initiatorType": "link"
+        },
+        {
+          "name": "https://localhost:44339/pivot/pvtScript.js",
+          "durationMs": 72,
+          "initiatorType": "script"
+        }
+      ]
+    },
+    {
+      "journey": "summary",
+      "mode": "cold",
+      "runNumber": 14,
+      "ok": true,
+      "usableMs": 8030,
+      "startedAt": "2026-10-13T12:14:33.305Z",
+      "endedAt": "2026-10-13T12:14:41.335Z",
+      "traceId": "93de9d17f2eefa78b15193a004ca048e",
+      "navigation": {
+        "ttfbMs": 4102.700000047684,
+        "responseEndMs": 4117.200000047684,
+        "domContentLoadedMs": 4315.900000095367,
+        "loadMs": 4763.299999952316
+      },
+      "slowestResources": [
+        {
+          "name": "https://localhost:44339/?handler=menu",
+          "durationMs": 467,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "https://third-party-a.example/script.js",
+          "durationMs": 288,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://third-party-b.example/script.js",
+          "durationMs": 184,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://third-party-a.example/script.js",
+          "durationMs": 174,
+          "initiatorType": "link"
+        },
+        {
+          "name": "https://third-party-b.example/script.js",
+          "durationMs": 168,
+          "initiatorType": "fetch"
+        },
+        {
+          "name": "https://localhost:44339/_vs/browserLink",
+          "durationMs": 132,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:44339/_framework/aspnetcore-browser-refresh.js",
+          "durationMs": 123,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://cdn.jsdelivr.net/npm/summernote@0.9.1/dist/summernote-bs5.min.css",
+          "durationMs": 121,
+          "initiatorType": "link"
+        },
+        {
+          "name": "https://localhost:44339/js/TaskComponent.js",
+          "durationMs": 121,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:44339/pivot/pivot.css",
+          "durationMs": 120,
+          "initiatorType": "link"
+        }
+      ]
+    },
+    {
+      "journey": "summary",
+      "mode": "cold",
+      "runNumber": 15,
+      "ok": true,
+      "usableMs": 8008,
+      "startedAt": "2026-10-13T12:14:41.580Z",
+      "endedAt": "2026-10-13T12:14:49.588Z",
+      "traceId": "cbf5cefb2fecf8cd73d86d2f9d61d182",
+      "navigation": {
+        "ttfbMs": 4000.2000000476837,
+        "responseEndMs": 4002.7999999523163,
+        "domContentLoadedMs": 4213.400000095367,
+        "loadMs": 4399.5
+      },
+      "slowestResources": [
+        {
+          "name": "https://localhost:44339/?handler=menu",
+          "durationMs": 483,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "https://third-party-a.example/script.js",
+          "durationMs": 174,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://third-party-b.example/script.js",
+          "durationMs": 173,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:44339/_vs/browserLink",
+          "durationMs": 139,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://third-party-b.example/script.js",
+          "durationMs": 134,
+          "initiatorType": "fetch"
+        },
+        {
+          "name": "https://third-party-a.example/script.js",
+          "durationMs": 119,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:44339/_framework/aspnetcore-browser-refresh.js",
+          "durationMs": 105,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:44339/js/TaskComponent.js",
+          "durationMs": 98,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://cdn.jsdelivr.net/npm/summernote@0.9.1/dist/summernote-bs5.min.css",
+          "durationMs": 91,
+          "initiatorType": "link"
+        },
+        {
+          "name": "https://localhost:44339/pivot/pivot.css",
+          "durationMs": 91,
+          "initiatorType": "link"
+        }
+      ]
+    },
+    {
+      "journey": "summary",
+      "mode": "cold",
+      "runNumber": 16,
+      "ok": true,
+      "usableMs": 7538,
+      "startedAt": "2026-10-13T12:14:49.844Z",
+      "endedAt": "2026-10-13T12:14:57.382Z",
+      "traceId": "b514e84f3148e4cb30903b69c2d42186",
+      "navigation": {
+        "ttfbMs": 4024.899999856949,
+        "responseEndMs": 4025.899999856949,
+        "domContentLoadedMs": 4261.299999952316,
+        "loadMs": 4811.200000047684
+      },
+      "slowestResources": [
+        {
+          "name": "https://localhost:44339/?handler=menu",
+          "durationMs": 453,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "https://third-party-a.example/script.js",
+          "durationMs": 278,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://third-party-a.example/script.js",
+          "durationMs": 197,
+          "initiatorType": "link"
+        },
+        {
+          "name": "https://localhost:44339/_vs/browserLink",
+          "durationMs": 180,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://third-party-b.example/script.js",
+          "durationMs": 172,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://third-party-b.example/script.js",
+          "durationMs": 159,
+          "initiatorType": "fetch"
+        },
+        {
+          "name": "https://third-party-a.example/script.js",
+          "durationMs": 156,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://cdn.jsdelivr.net/npm/summernote@0.9.1/dist/summernote-bs5.min.css",
+          "durationMs": 114,
+          "initiatorType": "link"
+        },
+        {
+          "name": "https://localhost:44339/_framework/aspnetcore-browser-refresh.js",
+          "durationMs": 102,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:44339/js/TaskComponent.js",
+          "durationMs": 97,
+          "initiatorType": "script"
+        }
+      ]
+    },
+    {
+      "journey": "summary",
+      "mode": "cold",
+      "runNumber": 17,
+      "ok": true,
+      "usableMs": 7983,
+      "startedAt": "2026-10-13T12:14:57.647Z",
+      "endedAt": "2026-10-13T12:15:05.631Z",
+      "traceId": "fc02e86928873e5bdc7d0e1174796b01",
+      "navigation": {
+        "ttfbMs": 3845.5,
+        "responseEndMs": 3847.7999999523163,
+        "domContentLoadedMs": 4374.699999809265,
+        "loadMs": 4653.399999856949
+      },
+      "slowestResources": [
+        {
+          "name": "https://localhost:44339/_vs/browserLink",
+          "durationMs": 644,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://third-party-b.example/script.js",
+          "durationMs": 610,
+          "initiatorType": "fetch"
+        },
+        {
+          "name": "https://third-party-b.example/script.js",
+          "durationMs": 493,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://third-party-a.example/script.js",
+          "durationMs": 388,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://third-party-a.example/script.js",
+          "durationMs": 330,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:44339/?handler=menu",
+          "durationMs": 328,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "https://localhost:44339/lib/font-awesome/webfonts/fa-regular-400.woff2",
+          "durationMs": 223,
+          "initiatorType": "css"
+        },
+        {
+          "name": "https://localhost:44339/lib/font-awesome/webfonts/fa-solid-900.woff2",
+          "durationMs": 214,
+          "initiatorType": "css"
+        },
+        {
+          "name": "https://localhost:44339/?handler=menu",
+          "durationMs": 131,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "https://localhost:44339/_framework/aspnetcore-browser-refresh.js",
+          "durationMs": 131,
+          "initiatorType": "script"
+        }
+      ]
+    },
+    {
+      "journey": "summary",
+      "mode": "cold",
+      "runNumber": 18,
+      "ok": true,
+      "usableMs": 7389,
+      "startedAt": "2026-10-13T12:15:05.803Z",
+      "endedAt": "2026-10-13T12:15:13.191Z",
+      "traceId": "c12944106afe936cd0e6a6f6d0f0cad5",
+      "navigation": {
+        "ttfbMs": 3888.2999999523163,
+        "responseEndMs": 3891,
+        "domContentLoadedMs": 4070.199999809265,
+        "loadMs": 4191.599999904633
+      },
+      "slowestResources": [
+        {
+          "name": "https://localhost:44339/?handler=menu",
+          "durationMs": 347,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "https://third-party-b.example/script.js",
+          "durationMs": 162,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://third-party-a.example/script.js",
+          "durationMs": 148,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:44339/_vs/browserLink",
+          "durationMs": 112,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://third-party-b.example/script.js",
+          "durationMs": 108,
+          "initiatorType": "fetch"
+        },
+        {
+          "name": "https://localhost:44339/_framework/aspnetcore-browser-refresh.js",
+          "durationMs": 92,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://third-party-a.example/script.js",
+          "durationMs": 88,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:44339/js/TaskComponent.js",
+          "durationMs": 81,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://cdn.jsdelivr.net/npm/summernote@0.9.1/dist/summernote-bs5.min.css",
+          "durationMs": 78,
+          "initiatorType": "link"
+        },
+        {
+          "name": "https://localhost:44339/pivot/pivot.css",
+          "durationMs": 75,
+          "initiatorType": "link"
+        }
+      ]
+    },
+    {
+      "journey": "summary",
+      "mode": "cold",
+      "runNumber": 19,
+      "ok": true,
+      "usableMs": 9694,
+      "startedAt": "2026-10-13T12:15:13.406Z",
+      "endedAt": "2026-10-13T12:15:23.100Z",
+      "traceId": "d3adf059f89db3cc10417a12aab940a2",
+      "navigation": {
+        "ttfbMs": 6220.799999952316,
+        "responseEndMs": 6222.799999952316,
+        "domContentLoadedMs": 6496.200000047684,
+        "loadMs": 7213.299999952316
+      },
+      "slowestResources": [
+        {
+          "name": "https://third-party-a.example/script.js",
+          "durationMs": 741,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:44339/?handler=menu",
+          "durationMs": 342,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "https://third-party-b.example/script.js",
+          "durationMs": 197,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:44339/_vs/browserLink",
+          "durationMs": 179,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:44339/_framework/aspnetcore-browser-refresh.js",
+          "durationMs": 162,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:44339/js/TaskComponent.js",
+          "durationMs": 134,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://third-party-a.example/script.js",
+          "durationMs": 133,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:44339/pivot/pivot.css",
+          "durationMs": 125,
+          "initiatorType": "link"
+        },
+        {
+          "name": "https://localhost:44339/pivot/pvtScript.js",
+          "durationMs": 124,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:44339/pivot/pivotFlex.js",
+          "durationMs": 115,
+          "initiatorType": "script"
+        }
+      ]
+    },
+    {
+      "journey": "summary",
+      "mode": "cold",
+      "runNumber": 20,
+      "ok": true,
+      "usableMs": 7787,
+      "startedAt": "2026-10-13T12:15:23.279Z",
+      "endedAt": "2026-10-13T12:15:31.066Z",
+      "traceId": "5fecabf68fbc2d72ef50ca7ec050c741",
+      "navigation": {
+        "ttfbMs": 3939.0999999046326,
+        "responseEndMs": 3943,
+        "domContentLoadedMs": 4207,
+        "loadMs": 4346.199999809265
+      },
+      "slowestResources": [
+        {
+          "name": "https://localhost:44339/?handler=menu",
+          "durationMs": 386,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "https://third-party-b.example/script.js",
+          "durationMs": 182,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:44339/_vs/browserLink",
+          "durationMs": 172,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:44339/pivot/pivotFlex.js",
+          "durationMs": 158,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:44339/_framework/blazor.server.js",
+          "durationMs": 157,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:44339/pivot/pivot.js",
+          "durationMs": 156,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:44339/_framework/aspnetcore-browser-refresh.js",
+          "durationMs": 152,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:44339/js/TaskComponent.js",
+          "durationMs": 152,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:44339/pivot/pvtScript.js",
+          "durationMs": 152,
+          "initiatorType": "script"
+        },
+        {
+          "name": "https://localhost:44339/pivot/pivot.css",
+          "durationMs": 148,
+          "initiatorType": "link"
+        }
+      ]
+    }
+  ]
+}
