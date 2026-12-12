@@ -80,6 +80,14 @@ Each project's test login is in `projects/<name>/.env` as `PERF_USER` and `PERF_
 The root `.env` holds platform-wide secrets only (the Grafana login on a hosted platform).
 A variable already set in the shell wins over every file.
 
+## History and background
+
+- `results/` holds the sessions from the first application measured, October 2026, with the application's names replaced by neutral ones (`sample-app`, `summary`, `grid`, and so on).
+  New result files are ignored by git, because this repository is public; keep them on the machine that runs the sessions.
+- `docs/research/` is the reading behind the design: what to measure, how good teams test, and what the dashboards should show.
+- `docs/proposals/dashboard-readability.md` is the reasoning behind the current dashboard layout.
+- `docs/images/perf-platform-architecture.svg` is the architecture picture.
+
 ## Limits
 
 Laptop runs with local services prove the method, not production numbers.

@@ -1,0 +1,3 @@
+journey	mode	runs	fail	min	p50	p90	p95	max	target	result
+summary	cold	20	0	7.39s	8.01s	8.69s	8.83s	9.69s	3.00s	FAIL
+grid	cold	20	0	3.92s	4.93s	5.39s	5.52s	5.62s	3.00s	FAIL

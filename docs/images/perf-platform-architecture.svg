@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="800" viewBox="0 0 1400 800" font-family="Segoe UI, Arial, Helvetica, sans-serif" fill="#16202B">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#3A4653"/>
+    </marker>
+    <marker id="arrow-dashed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8A96A3"/>
+    </marker>
+  </defs>
+
+  <rect width="1400" height="800" fill="#FFFFFF"/>
+
+  <!-- Title -->
+  <text x="40" y="44" font-size="24" font-weight="700">Perf Platform - high-level architecture</text>
+  <text x="40" y="68" font-size="14" fill="#5B6876">Solid = phase 1 (by 20 Oct). Dashed = later phases.</text>
+
+  <!-- Runner telemetry route along the top -->
+  <path d="M400,170 H480 V96 H1180 V140" fill="none" stroke="#3A4653" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="830" y="90" font-size="12" fill="#3A4653" text-anchor="middle">runner sends its own telemetry: run span, step spans, session summary metrics (OTLP 4318)</text>
+
+  <!-- Column headers -->
+  <text x="40" y="124" font-size="16" font-weight="700" fill="#1F5F8B">1. Measure</text>
+  <text x="520" y="124" font-size="16" font-weight="700" fill="#B7791F">2. System under test</text>
+  <text x="1000" y="124" font-size="16" font-weight="700" fill="#2F7D4F">3. Store and show</text>
+
+  <!-- ===== Column 1: Measure ===== -->
+  <rect x="40" y="140" width="360" height="220" rx="8" fill="#E8F0F8" stroke="#1F5F8B" stroke-width="1.6"/>
+  <text x="56" y="166" font-size="15" font-weight="700">perf-platform runner</text>
+  <text x="56" y="186" font-size="12" fill="#5B6876">Node + TypeScript + Playwright, one command per session</text>
+  <rect x="56" y="200" width="328" height="62" rx="6" fill="#FFFFFF" stroke="#C9D6E2"/>
+  <text x="68" y="220" font-size="13" font-weight="700">projects/&lt;app&gt;</text>
+  <text x="68" y="238" font-size="12">config.yaml (environments, targets, runs)</text>
+  <text x="68" y="254" font-size="12">one script per screen</text>
+  <rect x="56" y="272" width="328" height="76" rx="6" fill="#FFFFFF" stroke="#C9D6E2"/>
+  <text x="68" y="292" font-size="13" font-weight="700">core</text>
+  <text x="68" y="310" font-size="12">runner, stats, report, tracing</text>
+  <text x="68" y="326" font-size="12">computes typical and slow case, labels each session,</text>
+  <text x="68" y="342" font-size="12">writes results, sends spans and metrics</text>
+
+  <rect x="40" y="400" width="360" height="80" rx="8" fill="#E8F0F8" stroke="#1F5F8B" stroke-width="1.6"/>
+  <text x="56" y="428" font-size="15" font-weight="700">Chromium (headless, fresh profile per run)</text>
+  <text x="56" y="450" font-size="12">opens each screen N times, stops the clock</text>
+  <text x="56" y="466" font-size="12">when the screen is usable</text>
+
+  <rect x="40" y="520" width="360" height="80" rx="8" fill="#E8F0F8" stroke="#1F5F8B" stroke-width="1.6"/>
+  <text x="56" y="548" font-size="15" font-weight="700">results/*.json</text>
+  <text x="56" y="570" font-size="12">one file per session: every run, timings,</text>
+  <text x="56" y="586" font-size="12">commit, environment, label (the history)</text>
+
+  <rect x="40" y="640" width="360" height="70" rx="8" fill="#FFFFFF" stroke="#8A96A3" stroke-width="1.6" stroke-dasharray="7 5"/>
+  <text x="56" y="666" font-size="13" font-weight="700" fill="#5B6876">Later</text>
+  <text x="56" y="684" font-size="12" fill="#5B6876">history file + automatic slowdown detection (phase 3)</text>
+  <text x="56" y="700" font-size="12" fill="#5B6876">nightly sessions from a pipeline (phase 3)</text>
+
+  <!-- ===== Column 2: system under test ===== -->
+  <rect x="520" y="140" width="360" height="80" rx="8" fill="#FBF1E6" stroke="#B7791F" stroke-width="1.6"/>
+  <text x="536" y="168" font-size="15" font-weight="700">Web app (Blazor Server)</text>
+  <text x="536" y="190" font-size="12">Razor page first, then data over the live circuit</text>
+  <text x="536" y="206" font-size="12">(this is where "usable" is decided)</text>
+
+  <rect x="520" y="260" width="360" height="80" rx="8" fill="#FBF1E6" stroke="#B7791F" stroke-width="1.6"/>
+  <text x="536" y="288" font-size="15" font-weight="700">5 APIs</text>
+  <text x="536" y="310" font-size="12">called by the web app</text>
+
+  <rect x="520" y="380" width="360" height="80" rx="8" fill="#FBF1E6" stroke="#B7791F" stroke-width="1.6"/>
+  <text x="536" y="408" font-size="15" font-weight="700">Azure SQL</text>
+  <text x="536" y="430" font-size="12">stored procedures</text>
+  <text x="536" y="446" font-size="12">EF Core</text>
+
+  <rect x="520" y="500" width="360" height="90" rx="8" fill="#FFF8EC" stroke="#B7791F" stroke-width="1.2"/>
+  <text x="536" y="526" font-size="13" font-weight="700">OpenTelemetry inside every service</text>
+  <text x="536" y="546" font-size="12">records requests, API calls, SQL commands, Blazor circuits</text>
+  <text x="536" y="562" font-size="12">and CPU, memory, thread queue every 5 s</text>
+  <text x="536" y="578" font-size="12" fill="#5B6876">switch: Telemetry:Enabled · no business logic touched</text>
+
+  <rect x="520" y="630" width="360" height="80" rx="8" fill="#F3F4F6" stroke="#9AA3AD" stroke-width="1.2"/>
+  <text x="536" y="656" font-size="13" font-weight="700">Environment</text>
+  <text x="536" y="676" font-size="12">now: laptop instance (ports 45xxx, Release, no debugger)</text>
+  <text x="536" y="694" font-size="12" fill="#5B6876">phase 2: Azure test environment, same config, new entry</text>
+
+  <!-- ===== Column 3: Store and show ===== -->
+  <rect x="1000" y="140" width="360" height="220" rx="8" fill="#E9F4EC" stroke="#2F7D4F" stroke-width="1.6"/>
+  <text x="1016" y="166" font-size="15" font-weight="700">grafana/otel-lgtm (one Docker container)</text>
+  <text x="1016" y="186" font-size="12" fill="#5B6876">keeps everything for 30 days on a Docker volume</text>
+  <rect x="1016" y="200" width="328" height="40" rx="6" fill="#FFFFFF" stroke="#C5DACB"/>
+  <text x="1028" y="225" font-size="12"><tspan font-weight="700">OTel Collector</tspan> · receives OTLP on 4317 / 4318</text>
+  <rect x="1016" y="250" width="328" height="40" rx="6" fill="#FFFFFF" stroke="#C5DACB"/>
+  <text x="1028" y="275" font-size="12"><tspan font-weight="700">Tempo</tspan> · traces: the timeline of each run and request</text>
+  <rect x="1016" y="300" width="328" height="40" rx="6" fill="#FFFFFF" stroke="#C5DACB"/>
+  <text x="1028" y="325" font-size="12"><tspan font-weight="700">Prometheus</tspan> · metrics: numbers over time</text>
+
+  <rect x="1000" y="400" width="360" height="200" rx="8" fill="#E9F4EC" stroke="#2F7D4F" stroke-width="1.6"/>
+  <text x="1016" y="428" font-size="15" font-weight="700">Grafana</text>
+  <text x="1016" y="446" font-size="12" fill="#5B6876">dashboards as JSON in the repo, loaded automatically</text>
+  <rect x="1016" y="458" width="328" height="38" rx="6" fill="#FFFFFF" stroke="#C5DACB"/>
+  <text x="1028" y="482" font-size="12"><tspan font-weight="700">Overview</tspan> → everyone: now, trend, before vs after</text>
+  <rect x="1016" y="504" width="328" height="38" rx="6" fill="#FFFFFF" stroke="#C5DACB"/>
+  <text x="1028" y="528" font-size="12"><tspan font-weight="700">Developer</tspan> → team: steps, API calls, procedures, detectors</text>
+  <rect x="1016" y="550" width="328" height="38" rx="6" fill="#FFFFFF" stroke="#C5DACB"/>
+  <text x="1028" y="574" font-size="12"><tspan font-weight="700">Explore</tspan> → one run's timeline, three clicks to the SQL</text>
+
+  <rect x="1000" y="640" width="360" height="70" rx="8" fill="#FFFFFF" stroke="#8A96A3" stroke-width="1.6" stroke-dasharray="7 5"/>
+  <text x="1016" y="666" font-size="13" font-weight="700" fill="#5B6876">Later</text>
+  <text x="1016" y="684" font-size="12" fill="#5B6876">Azure Managed Grafana or App Insights (phase 3 decision)</text>
+  <text x="1016" y="700" font-size="12" fill="#5B6876">second project onboarded by copying one folder (final phase)</text>
+
+  <!-- ===== Arrows ===== -->
+  <!-- runner -> chromium -->
+  <path d="M220,360 V400" fill="none" stroke="#3A4653" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="228" y="384" font-size="12" fill="#3A4653">drives</text>
+
+  <!-- runner -> results (left side, around chromium) -->
+  <path d="M40,300 H22 V560 H40" fill="none" stroke="#3A4653" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="16" y="470" font-size="12" fill="#3A4653" text-anchor="middle" transform="rotate(-90 16 470)">writes results</text>
+
+  <!-- chromium -> web app -->
+  <path d="M400,440 H460 V180 H520" fill="none" stroke="#3A4653" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="404" y="292" width="112" height="36" fill="#FFFFFF"/>
+  <text x="460" y="307" font-size="11" fill="#3A4653" text-anchor="middle">HTTPS request</text>
+  <text x="460" y="321" font-size="11" fill="#3A4653" text-anchor="middle">traceparent + marker</text>
+
+  <!-- web app -> APIs -> SQL -->
+  <path d="M700,220 V260" fill="none" stroke="#3A4653" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="708" y="244" font-size="12" fill="#3A4653">HttpClient, trace id passed on</text>
+  <path d="M700,340 V380" fill="none" stroke="#3A4653" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="708" y="364" font-size="12" fill="#3A4653">Dapper / EF Core</text>
+
+  <!-- OTel strip -> collector -->
+  <path d="M880,545 H940 V270 H1000" fill="none" stroke="#3A4653" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="884" y="392" width="112" height="36" fill="#FFFFFF"/>
+  <text x="940" y="407" font-size="11" fill="#3A4653" text-anchor="middle">OTLP 4317</text>
+  <text x="940" y="421" font-size="11" fill="#3A4653" text-anchor="middle">traces + metrics</text>
+
+  <!-- collector -> grafana -->
+  <path d="M1180,360 V400" fill="none" stroke="#3A4653" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="1188" y="384" font-size="12" fill="#3A4653">dashboards query</text>
+
+  <!-- later-phase links -->
+  <path d="M220,600 V640" fill="none" stroke="#8A96A3" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow-dashed)"/>
+  <path d="M1180,600 V640" fill="none" stroke="#8A96A3" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow-dashed)"/>
+
+  <!-- Legend -->
+  <line x1="40" y1="752" x2="80" y2="752" stroke="#3A4653" stroke-width="1.6"/>
+  <text x="90" y="756" font-size="12" fill="#3A4653">phase 1, by 20 Oct</text>
+  <line x1="240" y1="752" x2="280" y2="752" stroke="#8A96A3" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <text x="290" y="756" font-size="12" fill="#3A4653">later phases</text>
+  <text x="1360" y="756" font-size="12" fill="#5B6876" text-anchor="end">perf-platform · docs/images/perf-platform-architecture.svg · 16 Oct 2026</text>
+</svg>
