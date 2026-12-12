@@ -1,0 +1,4 @@
+# Settings shared by every project. Each project's own settings are in projects/<name>/config.yaml.
+grafana:
+  url: http://localhost:3000   # where the dashboards and traces are; the runner also reads traces through it
+  tempoUid: tempo              # id of the Tempo data source inside Grafana

@@ -1,0 +1,25 @@
+# Local telemetry backend: OTel Collector + Grafana + Tempo + Prometheus + Loki in one container.
+# Dev/demo only, not for production.
+services:
+  lgtm:
+    image: grafana/otel-lgtm:0.36.0
+    container_name: perf-lgtm
+    ports:
+      - "3000:3000"   # Grafana (admin / admin)
+      - "4317:4317"   # OTLP gRPC (.NET services)
+      - "4318:4318"   # OTLP HTTP (perf runner)
+    environment:
+      # Grafana opens on our dashboard instead of the empty home page.
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /perf-platform/dashboards/performance/overview.json
+      # Keep a month of metrics; Tempo's trace retention is in lgtm/tempo-config.yaml.
+      PROMETHEUS_EXTRA_ARGS: --storage.tsdb.retention.time=30d
+      # Light theme for everyone, anonymous viewers included.
+      GF_USERS_DEFAULT_THEME: light
+    volumes:
+      - lgtm-data:/data
+      - ./lgtm/tempo-config.yaml:/otel-lgtm/tempo-config.yaml:ro
+      - ./lgtm/grafana/dashboards.yaml:/otel-lgtm/grafana/conf/provisioning/dashboards/perf-platform.yaml:ro
+      - ./lgtm/grafana/dashboards:/perf-platform/dashboards:ro
+    restart: unless-stopped
+volumes:
+  lgtm-data:

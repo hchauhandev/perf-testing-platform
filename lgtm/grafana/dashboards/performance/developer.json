@@ -1,0 +1,1553 @@
+{
+  "uid": "perf-developer",
+  "title": "Performance Developer View",
+  "tags": [
+    "perf",
+    "developer"
+  ],
+  "timezone": "browser",
+  "editable": false,
+  "graphTooltip": 1,
+  "time": {
+    "from": "now-6h",
+    "to": "now"
+  },
+  "refresh": "",
+  "schemaVersion": 39,
+  "templating": {
+    "list": [
+      {
+        "name": "project",
+        "label": "Project",
+        "type": "query",
+        "datasource": {
+          "type": "prometheus",
+          "uid": "prometheus"
+        },
+        "query": {
+          "query": "label_values(perf_session_info, project)",
+          "refId": "var-project"
+        },
+        "definition": "label_values(perf_session_info, project)",
+        "refresh": 1,
+        "sort": 1,
+        "includeAll": false,
+        "multi": false,
+        "hide": 0,
+        "current": {},
+        "options": []
+      },
+      {
+        "name": "module",
+        "label": "Module",
+        "type": "query",
+        "datasource": {
+          "type": "prometheus",
+          "uid": "prometheus"
+        },
+        "query": {
+          "query": "label_values(perf_session_info{project=\"$project\"}, module)",
+          "refId": "var-module"
+        },
+        "definition": "label_values(perf_session_info{project=\"$project\"}, module)",
+        "refresh": 1,
+        "sort": 1,
+        "includeAll": false,
+        "multi": false,
+        "hide": 0,
+        "current": {},
+        "options": []
+      },
+      {
+        "name": "env",
+        "label": "Environment",
+        "type": "query",
+        "datasource": {
+          "type": "prometheus",
+          "uid": "prometheus"
+        },
+        "query": {
+          "query": "label_values(perf_session_info{project=\"$project\"}, environment)",
+          "refId": "var-env"
+        },
+        "definition": "label_values(perf_session_info{project=\"$project\"}, environment)",
+        "refresh": 1,
+        "sort": 1,
+        "includeAll": false,
+        "multi": false,
+        "hide": 0,
+        "current": {},
+        "options": []
+      },
+      {
+        "name": "screen",
+        "label": "Screen",
+        "type": "query",
+        "datasource": {
+          "type": "prometheus",
+          "uid": "prometheus"
+        },
+        "query": {
+          "query": "label_values(perf_runs{project=\"$project\", module=\"$module\", environment=\"$env\", label!=\"smoke\"}, screen)",
+          "refId": "var-screen"
+        },
+        "definition": "label_values(perf_runs{project=\"$project\", module=\"$module\", environment=\"$env\", label!=\"smoke\"}, screen)",
+        "refresh": 2,
+        "sort": 1,
+        "includeAll": false,
+        "multi": false,
+        "hide": 0,
+        "current": {},
+        "options": []
+      },
+      {
+        "name": "screen_sessions",
+        "label": "sessions with this screen",
+        "type": "query",
+        "datasource": {
+          "type": "prometheus",
+          "uid": "prometheus"
+        },
+        "query": {
+          "query": "label_values(perf_runs{project=\"$project\", module=\"$module\", environment=\"$env\", screen=\"$screen\", label!=\"smoke\"}, session)",
+          "refId": "var-screen-sessions"
+        },
+        "definition": "label_values(perf_runs{project=\"$project\", module=\"$module\", environment=\"$env\", screen=\"$screen\", label!=\"smoke\"}, session)",
+        "refresh": 1,
+        "sort": 2,
+        "includeAll": true,
+        "multi": true,
+        "hide": 2,
+        "current": {
+          "selected": true,
+          "text": [
+            "All"
+          ],
+          "value": [
+            "$__all"
+          ]
+        },
+        "options": []
+      },
+      {
+        "name": "session_name",
+        "label": "Session",
+        "type": "query",
+        "datasource": {
+          "type": "prometheus",
+          "uid": "prometheus"
+        },
+        "query": {
+          "query": "label_values(perf_session_info{project=\"$project\", module=~\".*${module:regex}.*\", environment=\"$env\", label!=\"smoke\", session=~\"${screen_sessions:regex}\"}, session_name)",
+          "refId": "var-session-name"
+        },
+        "definition": "label_values(perf_session_info{project=\"$project\", module=~\".*${module:regex}.*\", environment=\"$env\", label!=\"smoke\", session=~\"${screen_sessions:regex}\"}, session_name)",
+        "refresh": 1,
+        "sort": 2,
+        "includeAll": false,
+        "multi": false,
+        "hide": 0,
+        "current": {},
+        "options": []
+      },
+      {
+        "name": "session",
+        "label": "session id",
+        "type": "query",
+        "datasource": {
+          "type": "prometheus",
+          "uid": "prometheus"
+        },
+        "query": {
+          "query": "label_values(perf_session_info{project=\"$project\", module=~\".*${module:regex}.*\", environment=\"$env\", session_name=\"$session_name\"}, session)",
+          "refId": "var-session"
+        },
+        "definition": "label_values(perf_session_info{project=\"$project\", module=~\".*${module:regex}.*\", environment=\"$env\", session_name=\"$session_name\"}, session)",
+        "refresh": 1,
+        "sort": 2,
+        "includeAll": false,
+        "multi": false,
+        "hide": 2,
+        "current": {},
+        "options": []
+      },
+      {
+        "name": "frontend",
+        "label": "front-end service",
+        "type": "query",
+        "datasource": {
+          "type": "prometheus",
+          "uid": "prometheus"
+        },
+        "query": {
+          "query": "label_values(perf_session_info{project=\"$project\", frontend_service!=\"unknown\"}, frontend_service)",
+          "refId": "var-frontend"
+        },
+        "definition": "label_values(perf_session_info{project=\"$project\", frontend_service!=\"unknown\"}, frontend_service)",
+        "refresh": 1,
+        "sort": 1,
+        "includeAll": false,
+        "multi": false,
+        "hide": 2,
+        "current": {},
+        "options": []
+      },
+      {
+        "name": "app_services",
+        "label": "project services",
+        "type": "query",
+        "datasource": {
+          "type": "prometheus",
+          "uid": "prometheus"
+        },
+        "query": {
+          "query": "label_values(perf_server_ms{project=\"$project\"}, service)",
+          "refId": "var-app_services"
+        },
+        "definition": "label_values(perf_server_ms{project=\"$project\"}, service)",
+        "refresh": 1,
+        "sort": 1,
+        "includeAll": true,
+        "multi": true,
+        "hide": 2,
+        "current": {
+          "selected": true,
+          "text": [
+            "All"
+          ],
+          "value": [
+            "$__all"
+          ]
+        },
+        "options": []
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "text",
+      "title": "",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 7
+      },
+      "options": {
+        "mode": "markdown",
+        "content": "### 🛠️ Where does the time go?\n\nThe Overview says *how long* a screen takes. This page says *where* that time goes. Follow it top to bottom:\n\n1. **Steps of one load** for the picked screen and session: server builds the page, browser loads scripts, live connection starts, data arrives. They add up to the usable time.\n2. **Every run of the screen** over the last 7 days, one dot per run, one colour per kind of session: shows spread and outliers that a single typical number hides.\n3. **What the app did on the server** for the picked screen and session: slowest API routes and stored procedures, how often each was called per run, and a link to the slowest call's timeline. Below them: URLs called far more often than there are runs (an N+1), and CPU and thread queue per service.\n4. **One run's timeline**: the slowest runs, each with a link to its full trace.\n\n**Important:** the API-route and stored-procedure tables follow the **Screen and Session** dropdowns. The N+1 table, CPU, thread queue and the run lists below follow the **time picker**. Set the time range to cover the session you care about. Rules of thumb (Sentry's detectors): a stored procedure over **500 ms** is slow; the same URL called **10+ times per run** is an N+1."
+      }
+    },
+    {
+      "id": 2,
+      "type": "bargauge",
+      "title": "⏱️ Steps of one load: $screen in session $session_name (typical)",
+      "description": "Answers: which step of the load is the big one? Median over the session's runs. The parts add up to the usable time; 'Unexplained' is whatever the browser did that none of the markers caught.",
+      "gridPos": {
+        "x": 0,
+        "y": 7,
+        "w": 16,
+        "h": 7
+      },
+      "datasource": {
+        "type": "tempo",
+        "uid": "tempo"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "queryType": "traceql",
+          "tableType": "spans",
+          "limit": 1000,
+          "spss": 10,
+          "query": "{ name = \"journey: $screen\" && span.perf.session_id = \"$session\" && span.perf.warmup = false && status != error } > { name =~ \"step:.*\" } | select(name)"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "groupBy",
+          "options": {
+            "fields": {
+              "name": {
+                "operation": "groupby",
+                "aggregations": []
+              },
+              "duration": {
+                "operation": "aggregate",
+                "aggregations": [
+                  "p50"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "sortBy",
+          "options": {
+            "sort": [
+              {
+                "field": "Duration (p50)",
+                "desc": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "rowsToFields",
+          "options": {}
+        },
+        {
+          "id": "organize",
+          "options": {
+            "renameByName": {
+              "step: server": "Server builds the page",
+              "step: scripts": "Browser loads scripts and styles",
+              "step: connection": "Live connection starts",
+              "step: data": "Data arrives over the connection",
+              "step: unexplained": "Unexplained"
+            }
+          }
+        }
+      ],
+      "options": {
+        "orientation": "horizontal",
+        "displayMode": "basic",
+        "showUnfilled": true,
+        "valueMode": "color",
+        "namePlacement": "left",
+        "sizing": "auto",
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": ""
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ns",
+          "decimals": 2,
+          "min": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#1F5F8B"
+          },
+          "noValue": "Not measured in this session"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "🔢 Runs in this time range",
+      "description": "Answers: how many measured runs the server-side rows below cover. Divide a call count by this number to get calls per run. Warm-up and smoke runs are not counted.",
+      "gridPos": {
+        "x": 16,
+        "y": 7,
+        "w": 8,
+        "h": 7
+      },
+      "datasource": {
+        "type": "tempo",
+        "uid": "tempo"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "queryType": "traceql",
+          "metricsQueryType": "instant",
+          "query": "{ name =~ \"journey:.*\" && span.perf.project = \"$project\" && span.perf.environment = \"$env\" && span.perf.warmup = false && span.perf.label != \"smoke\" } | count_over_time()"
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "none",
+        "graphMode": "none",
+        "textMode": "value",
+        "orientation": "horizontal"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "text"
+          }
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 11,
+      "type": "timeseries",
+      "title": "🏃 Every run of $screen (last 7 days)",
+      "description": "Answers: how much do single runs vary, and did a session have outliers? One dot per measured run (warm-ups, smoke tests and failed runs left out), coloured by the session's label. Dashed line = the 3 s goal.",
+      "gridPos": {
+        "x": 0,
+        "y": 14,
+        "w": 24,
+        "h": 9
+      },
+      "timeFrom": "7d",
+      "datasource": {
+        "type": "tempo",
+        "uid": "tempo"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "queryType": "traceql",
+          "tableType": "spans",
+          "limit": 2000,
+          "spss": 1,
+          "query": "{ name = \"journey: $screen\" && span.perf.project = \"$project\" && span.perf.environment = \"$env\" && span.perf.warmup = false && span.perf.label != \"smoke\" && status != error } | select(span.perf.label)"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "traceIdHidden": true,
+              "traceService": true,
+              "traceName": true,
+              "spanID": true,
+              "name": true,
+              "perf.environment": true,
+              "perf.warmup": true,
+              "status": true,
+              "perf.project": true
+            }
+          }
+        },
+        {
+          "id": "partitionByValues",
+          "options": {
+            "fields": [
+              "perf.label"
+            ],
+            "keepFields": false,
+            "naming": {
+              "asLabels": false
+            }
+          }
+        },
+        {
+          "id": "renameByRegex",
+          "options": {
+            "regex": "^(.*) Duration$",
+            "renamePattern": "$1"
+          }
+        }
+      ],
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ns",
+          "decimals": 1,
+          "min": 0,
+          "custom": {
+            "drawStyle": "points",
+            "pointSize": 6,
+            "showPoints": "always",
+            "lineWidth": 1,
+            "fillOpacity": 0,
+            "spanNulls": false,
+            "thresholdsStyle": {
+              "mode": "dashed"
+            }
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "transparent",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 3000000000
+              }
+            ]
+          },
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "baseline.*"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#8A96A3"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "type": "table",
+      "title": "🐢 Slowest API routes: $screen in session $session_name",
+      "description": "Answers: which of the app's own API calls was slow on this screen in this session, how often it was called, and where to look. Computed by the runner from the calls made during the session's measured runs only (warm-ups excluded). Slow-day = 95% of calls were faster. Calls per run of 10 or more (red) is an N+1. 'Open timeline' opens the trace of the slowest call.",
+      "gridPos": {
+        "x": 0,
+        "y": 23,
+        "w": 24,
+        "h": 9
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "instant": true,
+          "range": false,
+          "format": "table",
+          "expr": "max by (service, name, slowest_trace, session_name) (max by (session, service, name, slowest_trace) (last_over_time(perf_server_ms{project=\"$project\", module=\"$module\", environment=\"$env\", session=\"$session\", screen=\"$screen\", kind=\"api\", stat=\"p95\"}[30d])) * on(session) group_left(session_name) max by (session, session_name) (last_over_time(perf_session_info{project=\"$project\", module=~\".*${module:regex}.*\", environment=\"$env\"}[30d])))"
+        },
+        {
+          "refId": "B",
+          "instant": true,
+          "range": false,
+          "format": "table",
+          "expr": "max by (service, name, slowest_trace, session_name) (max by (session, service, name, slowest_trace) (last_over_time(perf_server_ms{project=\"$project\", module=\"$module\", environment=\"$env\", session=\"$session\", screen=\"$screen\", kind=\"api\", stat=\"max\"}[30d])) * on(session) group_left(session_name) max by (session, session_name) (last_over_time(perf_session_info{project=\"$project\", module=~\".*${module:regex}.*\", environment=\"$env\"}[30d])))"
+        },
+        {
+          "refId": "C",
+          "instant": true,
+          "range": false,
+          "format": "table",
+          "expr": "max by (service, name, slowest_trace, session_name) (max by (session, service, name, slowest_trace) (last_over_time(perf_server_calls_per_run{project=\"$project\", module=\"$module\", environment=\"$env\", session=\"$session\", screen=\"$screen\", kind=\"api\"}[30d])) * on(session) group_left(session_name) max by (session, session_name) (last_over_time(perf_session_info{project=\"$project\", module=~\".*${module:regex}.*\", environment=\"$env\"}[30d])))"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "merge",
+          "options": {}
+        },
+        {
+          "id": "sortBy",
+          "options": {
+            "sort": [
+              {
+                "field": "Value #A",
+                "desc": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true
+            },
+            "indexByName": {
+              "service": 0,
+              "name": 1,
+              "Value #A": 2,
+              "Value #B": 3,
+              "Value #C": 4,
+              "slowest_trace": 5,
+              "session_name": 6
+            },
+            "renameByName": {
+              "service": "Service",
+              "name": "Route",
+              "Value #A": "Slow-day (p95)",
+              "Value #B": "Slowest",
+              "Value #C": "Calls per run",
+              "slowest_trace": "Slowest call",
+              "session_name": "Session"
+            }
+          }
+        }
+      ],
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "enablePagination": true,
+        "footer": {
+          "show": false,
+          "enablePagination": true
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left",
+            "filterable": true
+          },
+          "noValue": "Nothing recorded for this screen in this session"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "Slow-day \\(p95\\)|Slowest"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "ms"
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "orange",
+                      "value": 500
+                    },
+                    {
+                      "color": "red",
+                      "value": 1000
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.width",
+                "value": 130
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Calls per run"
+            },
+            "properties": [
+              {
+                "id": "decimals",
+                "value": 1
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "text",
+                      "value": null
+                    },
+                    {
+                      "color": "red",
+                      "value": 10
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.width",
+                "value": 120
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Slowest call"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 120
+              },
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "Open this call's trace timeline",
+                    "url": "",
+                    "internal": {
+                      "datasourceUid": "tempo",
+                      "datasourceName": "Tempo",
+                      "query": {
+                        "query": "${__value.raw}",
+                        "queryType": "traceql"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "none": {
+                        "text": "-",
+                        "index": 0
+                      }
+                    }
+                  },
+                  {
+                    "type": "regex",
+                    "options": {
+                      "pattern": ".+",
+                      "result": {
+                        "text": "Open timeline",
+                        "index": 1
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Service"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 150
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Session"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 270
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "type": "table",
+      "title": "🗄️ Slowest stored procedures and queries: $screen in session $session_name",
+      "description": "Answers: which database call was slow on this screen in this session. Time as seen from the app, from sending the command to the first results. Orange over 0.5 s (Sentry's slow-query rule), red over 1 s. 'Open timeline' opens the trace of the slowest call. Waits inside SQL Server come with Query Store later.",
+      "gridPos": {
+        "x": 0,
+        "y": 32,
+        "w": 24,
+        "h": 9
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "instant": true,
+          "range": false,
+          "format": "table",
+          "expr": "max by (service, name, slowest_trace, session_name) (max by (session, service, name, slowest_trace) (last_over_time(perf_server_ms{project=\"$project\", module=\"$module\", environment=\"$env\", session=\"$session\", screen=\"$screen\", kind=\"query\", stat=\"p95\"}[30d])) * on(session) group_left(session_name) max by (session, session_name) (last_over_time(perf_session_info{project=\"$project\", module=~\".*${module:regex}.*\", environment=\"$env\"}[30d])))"
+        },
+        {
+          "refId": "B",
+          "instant": true,
+          "range": false,
+          "format": "table",
+          "expr": "max by (service, name, slowest_trace, session_name) (max by (session, service, name, slowest_trace) (last_over_time(perf_server_ms{project=\"$project\", module=\"$module\", environment=\"$env\", session=\"$session\", screen=\"$screen\", kind=\"query\", stat=\"max\"}[30d])) * on(session) group_left(session_name) max by (session, session_name) (last_over_time(perf_session_info{project=\"$project\", module=~\".*${module:regex}.*\", environment=\"$env\"}[30d])))"
+        },
+        {
+          "refId": "C",
+          "instant": true,
+          "range": false,
+          "format": "table",
+          "expr": "max by (service, name, slowest_trace, session_name) (max by (session, service, name, slowest_trace) (last_over_time(perf_server_calls_per_run{project=\"$project\", module=\"$module\", environment=\"$env\", session=\"$session\", screen=\"$screen\", kind=\"query\"}[30d])) * on(session) group_left(session_name) max by (session, session_name) (last_over_time(perf_session_info{project=\"$project\", module=~\".*${module:regex}.*\", environment=\"$env\"}[30d])))"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "merge",
+          "options": {}
+        },
+        {
+          "id": "sortBy",
+          "options": {
+            "sort": [
+              {
+                "field": "Value #A",
+                "desc": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true
+            },
+            "indexByName": {
+              "service": 0,
+              "name": 1,
+              "Value #A": 2,
+              "Value #B": 3,
+              "Value #C": 4,
+              "slowest_trace": 5,
+              "session_name": 6
+            },
+            "renameByName": {
+              "service": "Service",
+              "name": "Query",
+              "Value #A": "Slow-day (p95)",
+              "Value #B": "Slowest",
+              "Value #C": "Calls per run",
+              "slowest_trace": "Slowest call",
+              "session_name": "Session"
+            }
+          }
+        }
+      ],
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "enablePagination": true,
+        "footer": {
+          "show": false,
+          "enablePagination": true
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left",
+            "filterable": true
+          },
+          "noValue": "Nothing recorded for this screen in this session"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "Slow-day \\(p95\\)|Slowest"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "ms"
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "orange",
+                      "value": 500
+                    },
+                    {
+                      "color": "red",
+                      "value": 1000
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.width",
+                "value": 130
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Calls per run"
+            },
+            "properties": [
+              {
+                "id": "decimals",
+                "value": 1
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "text",
+                      "value": null
+                    },
+                    {
+                      "color": "red",
+                      "value": 10
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.width",
+                "value": 120
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Slowest call"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 120
+              },
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "Open this call's trace timeline",
+                    "url": "",
+                    "internal": {
+                      "datasourceUid": "tempo",
+                      "datasourceName": "Tempo",
+                      "query": {
+                        "query": "${__value.raw}",
+                        "queryType": "traceql"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "none": {
+                        "text": "-",
+                        "index": 0
+                      }
+                    }
+                  },
+                  {
+                    "type": "regex",
+                    "options": {
+                      "pattern": ".+",
+                      "result": {
+                        "text": "Open timeline",
+                        "index": 1
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Service"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 150
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Session"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 270
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "type": "table",
+      "title": "🔂 Repeated calls (N+1 check)",
+      "description": "Answers: is the same URL fetched over and over? Outgoing calls from the web app, counted by URL in the time range. Compare with 'Runs in this time range': many times more calls than runs means one call per row. The grid's BuildingStatus lookup is the known case.",
+      "gridPos": {
+        "x": 0,
+        "y": 41,
+        "w": 12,
+        "h": 10
+      },
+      "datasource": {
+        "type": "tempo",
+        "uid": "tempo"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "queryType": "traceql",
+          "metricsQueryType": "instant",
+          "query": "{ kind = client && resource.service.name = \"$frontend\" && resource.deployment.environment = \"$env\" && span.url.full != \"\" } | count_over_time() by (span.url.full)"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "labelsToFields",
+          "options": {
+            "mode": "columns"
+          }
+        },
+        {
+          "id": "merge",
+          "options": {}
+        },
+        {
+          "id": "sortBy",
+          "options": {
+            "sort": [
+              {
+                "field": "value",
+                "desc": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "limit",
+          "options": {
+            "limitField": 10
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "time": true
+            },
+            "indexByName": {
+              "value": 0,
+              "span.url.full": 1
+            },
+            "renameByName": {
+              "span.url.full": "URL called by the web app",
+              "value": "Calls"
+            }
+          }
+        }
+      ],
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "enablePagination": true,
+        "footer": {
+          "enablePagination": true
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left",
+            "filterable": true
+          },
+          "mappings": [
+            {
+              "type": "regex",
+              "options": {
+                "pattern": "^\"(.*)\"$",
+                "result": {
+                  "text": "$1",
+                  "index": 0
+                }
+              }
+            }
+          ]
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Calls"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 80
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "type": "timeseries",
+      "title": "🧠 CPU per service",
+      "description": "Answers: was a service busy while the runs happened? Share of the machine's cores used by each service. Spikes that line up with slow runs point at the server, flat lines point elsewhere (database, network).",
+      "gridPos": {
+        "x": 12,
+        "y": 41,
+        "w": 6,
+        "h": 10
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "range": true,
+          "instant": false,
+          "legendFormat": "{{job}}",
+          "expr": "sum by (job) (rate(dotnet_process_cpu_time_seconds_total{deployment_environment=\"$env\", job=~\"${app_services:regex}|$frontend\"}[2m])) / on(job) group_left max by (job) (dotnet_process_cpu_count{deployment_environment=\"$env\", job=~\"${app_services:regex}|$frontend\"})"
+        }
+      ],
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "min": 0,
+          "decimals": 0,
+          "custom": {
+            "lineWidth": 1,
+            "fillOpacity": 8,
+            "showPoints": "never"
+          },
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 8,
+      "type": "timeseries",
+      "title": "🧵 Work waiting for a thread",
+      "description": "Answers: is a service starving for threads? Should stay near zero. A growing queue while CPU is low is thread-pool starvation, usually from code that blocks with .Result or .Wait().",
+      "gridPos": {
+        "x": 18,
+        "y": 41,
+        "w": 6,
+        "h": 10
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "range": true,
+          "instant": false,
+          "legendFormat": "{{job}}",
+          "expr": "max by (job) (dotnet_thread_pool_queue_length_total{deployment_environment=\"$env\", job=~\"${app_services:regex}|$frontend\"})"
+        }
+      ],
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "min": 0,
+          "decimals": 0,
+          "custom": {
+            "lineWidth": 1,
+            "fillOpacity": 8,
+            "showPoints": "never"
+          },
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 9,
+      "type": "table",
+      "title": "🏃 Slowest runs (click 'Open timeline')",
+      "description": "Answers: which single runs were worst, and what happened inside them? The trace link opens the run's timeline: its steps, then the page request with every API call and query underneath.",
+      "gridPos": {
+        "x": 0,
+        "y": 51,
+        "w": 24,
+        "h": 11
+      },
+      "datasource": {
+        "type": "tempo",
+        "uid": "tempo"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "queryType": "traceql",
+          "tableType": "spans",
+          "limit": 200,
+          "spss": 1,
+          "query": "{ name =~ \"journey:.*\" && span.perf.project = \"$project\" && span.perf.environment = \"$env\" && span.perf.warmup = false } | select(status, span.perf.journey, span.perf.label, span.perf.run_number, span.perf.session_id)"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Trace Service": true,
+              "Trace Name": true,
+              "Name": true,
+              "perf.environment": true,
+              "perf.warmup": true,
+              "perf.session_id": true,
+              "perf.project": true
+            },
+            "indexByName": {
+              "Span ID": 0,
+              "Start time": 1,
+              "perf.journey": 2,
+              "perf.label": 3,
+              "perf.run_number": 4,
+              "Duration": 5,
+              "status": 6
+            },
+            "renameByName": {
+              "Span ID": "Trace",
+              "Start time": "Started",
+              "perf.journey": "Screen",
+              "perf.label": "Label",
+              "perf.run_number": "Run",
+              "status": "Result",
+              "perf.session_id": "Session"
+            }
+          }
+        }
+      ],
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "sortBy": [
+          {
+            "displayName": "Duration",
+            "desc": true
+          }
+        ],
+        "enablePagination": true,
+        "footer": {
+          "enablePagination": true
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left",
+            "filterable": true
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Duration"
+            },
+            "properties": [
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "red",
+                      "value": 3000000000
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "decimals",
+                "value": 2
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Trace"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 170
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "regex",
+                    "options": {
+                      "pattern": ".+",
+                      "result": {
+                        "text": "Open timeline",
+                        "index": 0
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Result"
+            },
+            "properties": [
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "unset": {
+                        "text": "ok",
+                        "color": "green"
+                      },
+                      "ok": {
+                        "text": "ok",
+                        "color": "green"
+                      },
+                      "error": {
+                        "text": "failed (timeout or error)",
+                        "color": "red"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "traceIdHidden"
+            },
+            "properties": [
+              {
+                "id": "custom.hidden",
+                "value": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "type": "table",
+      "title": "🧭 Slowest server-side timelines (over 1 s)",
+      "description": "Answers: what did the server spend over a second on, regardless of run? Page requests and Blazor circuits, each a click away from its full tree. Use when a run's own trace does not explain the time.",
+      "gridPos": {
+        "x": 0,
+        "y": 62,
+        "w": 24,
+        "h": 10
+      },
+      "datasource": {
+        "type": "tempo",
+        "uid": "tempo"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "queryType": "traceql",
+          "tableType": "traces",
+          "limit": 50,
+          "spss": 1,
+          "query": "{ trace:rootService = \"$frontend\" && resource.deployment.environment = \"$env\" && trace:rootName !~ \".*_blazor.*\" && trace:duration > 1s }"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "indexByName": {
+              "Trace ID": 0,
+              "Duration": 1,
+              "Start time": 2,
+              "Name": 3,
+              "Service": 4
+            }
+          }
+        }
+      ],
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "sortBy": [
+          {
+            "displayName": "Duration",
+            "desc": true
+          }
+        ],
+        "enablePagination": true,
+        "footer": {
+          "enablePagination": true
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left",
+            "filterable": true
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Trace ID"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 150
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

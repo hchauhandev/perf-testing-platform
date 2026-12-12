@@ -1,0 +1,35 @@
+# Copy this folder to projects/<your-project> and replace every <...> value.
+# Guide: docs/guides/onboard-a-project.md
+project: <your-project>              # short, lower case, no spaces, e.g. claims-portal; also the folder name
+module: <Module Name>                # shown in session names and the Module dropdown, e.g. Claims
+defaultEnvironment: <env-name>       # which entry below runs when --env is not given
+
+environments:                        # one entry per place the app runs; add or remove as needed
+  <env-name>:                        # e.g. local, test; must match the app's deployment.environment setting
+    baseUrl: https://<web-address>   # where the browser opens the app
+    services:                        # addresses checked before a session starts; usually the APIs the app calls
+      - https://<api-address>
+
+runs: 20                             # measured runs per screen; 20+ for a reliable slow-day number
+warmupRuns: 1                        # first run after start-up, not counted
+mode: cold                           # cold = empty browser cache each run (recommended)
+timeoutMs: 60000                     # a run that is not usable after this is marked failed
+
+setup:                               # runs once at the start of every session
+  login: journeys/login.ts           # how to log in; credentials come from this folder's .env
+  afterLogin: []                     # pages to open after login to set up state, e.g. pick a default tenant
+
+targets:
+  usable_p95_ms: 3000                # the goal: 95% of runs usable within this many milliseconds
+
+telemetry:                           # the app's OpenTelemetry service names (OTEL_SERVICE_NAME of each service)
+  frontendService: <web-service-name>          # the service the browser talks to
+  services: [<web-service-name>, <api-service-name>]   # every service of this project
+
+appRepoPath: <path-to-local-checkout>          # optional: records the code version; remove if there is no local checkout
+
+journeys:                            # one entry per screen
+  - name: example-screen             # short, lower case; shown in the Screen dropdown
+    type: browser
+    file: journeys/example-screen.ts
+    # module: <Other Module>         # optional: this screen belongs to a different module of the same project

@@ -1,0 +1,16 @@
+apiVersion: 1
+providers:
+  - name: performance
+    folder: Performance
+    type: file
+    allowUiUpdates: false
+    options:
+      path: /perf-platform/dashboards/performance
+      foldersFromFilesStructure: false
+  - name: team-only
+    folder: Team only
+    type: file
+    allowUiUpdates: false
+    options:
+      path: /perf-platform/dashboards/team
+      foldersFromFilesStructure: false

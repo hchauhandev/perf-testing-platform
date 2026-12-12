@@ -1,0 +1,11 @@
+node_modules/
+.env
+.env.*
+!.env.example
+.auth/
+*.log
+
+# This repository is public. Real projects and their results stay on the machine.
+results/
+projects/*
+!projects/_template/

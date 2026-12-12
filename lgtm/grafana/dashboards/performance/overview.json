@@ -1,0 +1,1420 @@
+{
+  "uid": "perf-overview",
+  "title": "Performance Overview",
+  "tags": [
+    "perf",
+    "overview"
+  ],
+  "timezone": "browser",
+  "editable": false,
+  "graphTooltip": 1,
+  "time": {
+    "from": "now-30d",
+    "to": "now"
+  },
+  "refresh": "",
+  "schemaVersion": 39,
+  "templating": {
+    "list": [
+      {
+        "name": "project",
+        "label": "Project",
+        "type": "query",
+        "datasource": {
+          "type": "prometheus",
+          "uid": "prometheus"
+        },
+        "query": {
+          "query": "label_values(perf_session_info, project)",
+          "refId": "var-project"
+        },
+        "definition": "label_values(perf_session_info, project)",
+        "refresh": 1,
+        "sort": 1,
+        "includeAll": false,
+        "multi": false,
+        "hide": 0,
+        "current": {},
+        "options": []
+      },
+      {
+        "name": "module",
+        "label": "Module",
+        "type": "query",
+        "datasource": {
+          "type": "prometheus",
+          "uid": "prometheus"
+        },
+        "query": {
+          "query": "label_values(perf_session_info{project=\"$project\"}, module)",
+          "refId": "var-module"
+        },
+        "definition": "label_values(perf_session_info{project=\"$project\"}, module)",
+        "refresh": 1,
+        "sort": 1,
+        "includeAll": false,
+        "multi": false,
+        "hide": 0,
+        "current": {},
+        "options": []
+      },
+      {
+        "name": "env",
+        "label": "Environment",
+        "type": "query",
+        "datasource": {
+          "type": "prometheus",
+          "uid": "prometheus"
+        },
+        "query": {
+          "query": "label_values(perf_session_info{project=\"$project\"}, environment)",
+          "refId": "var-env"
+        },
+        "definition": "label_values(perf_session_info{project=\"$project\"}, environment)",
+        "refresh": 1,
+        "sort": 1,
+        "includeAll": false,
+        "multi": false,
+        "hide": 0,
+        "current": {},
+        "options": []
+      },
+      {
+        "name": "screen",
+        "label": "Screen",
+        "type": "query",
+        "datasource": {
+          "type": "prometheus",
+          "uid": "prometheus"
+        },
+        "query": {
+          "query": "label_values(perf_runs{project=\"$project\", module=\"$module\", environment=\"$env\", label!=\"smoke\"}, screen)",
+          "refId": "var-screen"
+        },
+        "definition": "label_values(perf_runs{project=\"$project\", module=\"$module\", environment=\"$env\", label!=\"smoke\"}, screen)",
+        "refresh": 1,
+        "sort": 1,
+        "includeAll": false,
+        "multi": false,
+        "hide": 0,
+        "current": {},
+        "options": []
+      },
+      {
+        "name": "before_name",
+        "label": "Before (unoptimised baseline)",
+        "type": "query",
+        "datasource": {
+          "type": "prometheus",
+          "uid": "prometheus"
+        },
+        "query": {
+          "query": "label_values(perf_session_info{project=\"$project\", module=~\".*${module:regex}.*\", environment=\"$env\", label=~\"baseline.*\"}, session_name)",
+          "refId": "var-before-name"
+        },
+        "definition": "label_values(perf_session_info{project=\"$project\", module=~\".*${module:regex}.*\", environment=\"$env\", label=~\"baseline.*\"}, session_name)",
+        "refresh": 1,
+        "sort": 2,
+        "includeAll": false,
+        "multi": false,
+        "hide": 0,
+        "current": {},
+        "options": []
+      },
+      {
+        "name": "before",
+        "label": "before id",
+        "type": "query",
+        "datasource": {
+          "type": "prometheus",
+          "uid": "prometheus"
+        },
+        "query": {
+          "query": "label_values(perf_session_info{project=\"$project\", module=~\".*${module:regex}.*\", environment=\"$env\", session_name=\"$before_name\"}, session)",
+          "refId": "var-before"
+        },
+        "definition": "label_values(perf_session_info{project=\"$project\", module=~\".*${module:regex}.*\", environment=\"$env\", session_name=\"$before_name\"}, session)",
+        "refresh": 1,
+        "sort": 2,
+        "includeAll": false,
+        "multi": false,
+        "hide": 2,
+        "current": {},
+        "options": []
+      },
+      {
+        "name": "after_name",
+        "label": "After",
+        "type": "query",
+        "datasource": {
+          "type": "prometheus",
+          "uid": "prometheus"
+        },
+        "query": {
+          "query": "label_values(perf_session_info{project=\"$project\", module=~\".*${module:regex}.*\", environment=\"$env\", label!=\"smoke\"}, session_name)",
+          "refId": "var-after-name"
+        },
+        "definition": "label_values(perf_session_info{project=\"$project\", module=~\".*${module:regex}.*\", environment=\"$env\", label!=\"smoke\"}, session_name)",
+        "refresh": 1,
+        "sort": 2,
+        "includeAll": false,
+        "multi": false,
+        "hide": 0,
+        "current": {},
+        "options": []
+      },
+      {
+        "name": "after",
+        "label": "after id",
+        "type": "query",
+        "datasource": {
+          "type": "prometheus",
+          "uid": "prometheus"
+        },
+        "query": {
+          "query": "label_values(perf_session_info{project=\"$project\", module=~\".*${module:regex}.*\", environment=\"$env\", session_name=\"$after_name\"}, session)",
+          "refId": "var-after"
+        },
+        "definition": "label_values(perf_session_info{project=\"$project\", module=~\".*${module:regex}.*\", environment=\"$env\", session_name=\"$after_name\"}, session)",
+        "refresh": 1,
+        "sort": 2,
+        "includeAll": false,
+        "multi": false,
+        "hide": 2,
+        "current": {},
+        "options": []
+      },
+      {
+        "name": "frontend",
+        "label": "front-end service",
+        "type": "query",
+        "datasource": {
+          "type": "prometheus",
+          "uid": "prometheus"
+        },
+        "query": {
+          "query": "label_values(perf_session_info{project=\"$project\", frontend_service!=\"unknown\"}, frontend_service)",
+          "refId": "var-frontend"
+        },
+        "definition": "label_values(perf_session_info{project=\"$project\", frontend_service!=\"unknown\"}, frontend_service)",
+        "refresh": 1,
+        "sort": 1,
+        "includeAll": false,
+        "multi": false,
+        "hide": 2,
+        "current": {},
+        "options": []
+      },
+      {
+        "name": "app_services",
+        "label": "project services",
+        "type": "query",
+        "datasource": {
+          "type": "prometheus",
+          "uid": "prometheus"
+        },
+        "query": {
+          "query": "label_values(perf_server_ms{project=\"$project\"}, service)",
+          "refId": "var-app_services"
+        },
+        "definition": "label_values(perf_server_ms{project=\"$project\"}, service)",
+        "refresh": 1,
+        "sort": 1,
+        "includeAll": true,
+        "multi": true,
+        "hide": 2,
+        "current": {
+          "selected": true,
+          "text": [
+            "All"
+          ],
+          "value": [
+            "$__all"
+          ]
+        },
+        "options": []
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "text",
+      "title": "",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 6
+      },
+      "options": {
+        "mode": "markdown",
+        "content": "### 👋 How long does a person wait before a **$module** screen is ready to use?\n\nA robot (Playwright) opens each screen **20 times** with an empty browser cache and stops a stopwatch the moment the screen can be used. Pick two test sessions above: **Before** is a baseline run on the unoptimised code, **After** is any later run. Pick a **Screen** to see its own before/after chart and its history.\n\n**Reading the numbers.** *Typical wait* is the middle run: what most people experience. *Slow-day wait* is the bad day: 95 out of 100 runs were faster. The goal is a slow-day wait of **3 seconds or less**. Green means we made it, red means not yet.\n\n**One honest note.** These runs happen on a laptop, so they prove the method and show the direction of change, not the speed people will see in production. The Azure test environment takes over in phase 2."
+      }
+    },
+    {
+      "id": 2,
+      "type": "table",
+      "title": "🔎 What are we comparing?",
+      "description": "Answers: which two test sessions the numbers on this page come from, what changed between them, and how much each number rests on.",
+      "gridPos": {
+        "x": 0,
+        "y": 6,
+        "w": 24,
+        "h": 5
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "instant": true,
+          "range": false,
+          "format": "table",
+          "expr": "label_replace(max by (session_name, note, code, environment, screens, runs_per_screen, failed_runs, took) (last_over_time(perf_session_info{project=\"$project\", module=~\".*${module:regex}.*\", environment=\"$env\", session=\"$before\"}[30d])), \"side\", \"Before\", \"\", \"\")"
+        },
+        {
+          "refId": "B",
+          "instant": true,
+          "range": false,
+          "format": "table",
+          "expr": "label_replace(max by (session_name, note, code, environment, screens, runs_per_screen, failed_runs, took) (last_over_time(perf_session_info{project=\"$project\", module=~\".*${module:regex}.*\", environment=\"$env\", session=\"$after\"}[30d])), \"side\", \"After\", \"\", \"\")"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "merge",
+          "options": {}
+        },
+        {
+          "id": "sortBy",
+          "options": {
+            "sort": [
+              {
+                "field": "side",
+                "desc": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true,
+              "Value": true,
+              "Value #A": true,
+              "Value #B": true
+            },
+            "indexByName": {
+              "side": 0,
+              "session_name": 1,
+              "note": 2,
+              "code": 3,
+              "screens": 4,
+              "runs_per_screen": 5,
+              "failed_runs": 6,
+              "took": 7,
+              "environment": 8
+            },
+            "renameByName": {
+              "side": " ",
+              "session_name": "Session",
+              "note": "What it was for",
+              "code": "Code",
+              "screens": "Screens covered",
+              "runs_per_screen": "Runs per screen",
+              "failed_runs": "Failed runs",
+              "took": "Took",
+              "environment": "Where"
+            }
+          }
+        }
+      ],
+      "options": {
+        "showHeader": true,
+        "cellHeight": "md"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": " "
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 80
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "Before": {
+                        "text": "Before",
+                        "color": "#8A96A3",
+                        "index": 0
+                      },
+                      "After": {
+                        "text": "After",
+                        "color": "#1F5F8B",
+                        "index": 1
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Failed runs"
+            },
+            "properties": [
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "0": {
+                        "text": "0",
+                        "color": "green",
+                        "index": 0
+                      }
+                    }
+                  },
+                  {
+                    "type": "regex",
+                    "options": {
+                      "pattern": "^[1-9].*",
+                      "result": {
+                        "color": "red",
+                        "index": 1
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "custom.width",
+                "value": 100
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Where"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "perf-local": {
+                        "text": "Laptop, local copy of the app",
+                        "index": 0
+                      },
+                      "vs-local": {
+                        "text": "Laptop, Visual Studio copy",
+                        "index": 1
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Session"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 270
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "What it was for"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 150
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Code"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 230
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Screens covered"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 190
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Runs per screen"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 120
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Took"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 80
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "type": "barchart",
+      "title": "⚖️ $screen: before vs after",
+      "description": "Answers: what did the optimisation gain on this screen? Grey = Before (baseline), blue = After. Dashed line = the 3 s goal. Pick another screen at the top.",
+      "gridPos": {
+        "x": 0,
+        "y": 11,
+        "w": 12,
+        "h": 10
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "instant": true,
+          "range": false,
+          "format": "table",
+          "expr": "max by (measure) (label_replace(label_replace(last_over_time(perf_usable_ms{project=\"$project\", module=\"$module\", environment=\"$env\", session=\"$before\", screen=\"$screen\", stat=~\"p50|p95\", mode=\"cold\"}[30d]), \"measure\", \"Typical wait\", \"stat\", \"p50\"), \"measure\", \"Slow-day wait\", \"stat\", \"p95\"))"
+        },
+        {
+          "refId": "B",
+          "instant": true,
+          "range": false,
+          "format": "table",
+          "expr": "max by (measure) (label_replace(label_replace(last_over_time(perf_usable_ms{project=\"$project\", module=\"$module\", environment=\"$env\", session=\"$after\", screen=\"$screen\", stat=~\"p50|p95\", mode=\"cold\"}[30d]), \"measure\", \"Typical wait\", \"stat\", \"p50\"), \"measure\", \"Slow-day wait\", \"stat\", \"p95\"))"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "merge",
+          "options": {}
+        },
+        {
+          "id": "sortBy",
+          "options": {
+            "sort": [
+              {
+                "field": "measure",
+                "desc": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true
+            },
+            "indexByName": {
+              "measure": 0,
+              "Value #A": 1,
+              "Value #B": 2
+            },
+            "renameByName": {
+              "measure": "Measure",
+              "Value #A": "Before (baseline)",
+              "Value #B": "After"
+            }
+          }
+        }
+      ],
+      "options": {
+        "xField": "Measure",
+        "orientation": "auto",
+        "showValue": "always",
+        "groupWidth": 0.7,
+        "barWidth": 0.8,
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms",
+          "decimals": 1,
+          "min": 0,
+          "noValue": "This screen was not measured in one of the two sessions.",
+          "custom": {
+            "lineWidth": 1,
+            "fillOpacity": 85,
+            "gradientMode": "none",
+            "axisPlacement": "auto",
+            "thresholdsStyle": {
+              "mode": "dashed"
+            }
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "transparent",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 3000
+              }
+            ]
+          },
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Before (baseline)"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#8A96A3"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "After"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#1F5F8B"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "type": "timeseries",
+      "title": "📈 $screen over time",
+      "description": "Answers: is this screen getting faster? One dot per test session (typical wait). Grey = baseline runs on the unoptimised code, blue = optimisation sessions. Hover a dot: its date and time is the session's name. Dashed line = the 3 s goal. Each dot sits at the session's start time. A new session appears within a few minutes of finishing.",
+      "gridPos": {
+        "x": 12,
+        "y": 11,
+        "w": 12,
+        "h": 10
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "instant": true,
+          "range": false,
+          "format": "table",
+          "expr": "max by (started_ms) (last_over_time(perf_usable_ms{project=\"$project\", module=\"$module\", environment=\"$env\", screen=\"$screen\", stat=\"p50\", mode=\"cold\", started_ms!=\"\", label=~\"baseline.*\"}[30d]))"
+        },
+        {
+          "refId": "B",
+          "instant": true,
+          "range": false,
+          "format": "table",
+          "expr": "max by (started_ms) (last_over_time(perf_usable_ms{project=\"$project\", module=\"$module\", environment=\"$env\", screen=\"$screen\", stat=\"p50\", mode=\"cold\", started_ms!=\"\", label!~\"baseline.*|smoke\"}[30d]))"
+        }
+      ],
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms",
+          "decimals": 1,
+          "min": 0,
+          "custom": {
+            "drawStyle": "points",
+            "pointSize": 10,
+            "showPoints": "always",
+            "lineWidth": 1,
+            "fillOpacity": 0,
+            "spanNulls": false,
+            "thresholdsStyle": {
+              "mode": "dashed"
+            }
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "transparent",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 3000
+              }
+            ]
+          },
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Baseline (unoptimised code)"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#8A96A3"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Optimisation sessions"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#1F5F8B"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "transformations": [
+        {
+          "id": "convertFieldType",
+          "options": {
+            "conversions": [
+              {
+                "targetField": "started_ms",
+                "destinationType": "number"
+              }
+            ],
+            "fields": {}
+          }
+        },
+        {
+          "id": "convertFieldType",
+          "options": {
+            "conversions": [
+              {
+                "targetField": "started_ms",
+                "destinationType": "time"
+              }
+            ],
+            "fields": {}
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true
+            },
+            "renameByName": {
+              "Value #A": "Baseline (unoptimised code)",
+              "Value #B": "Optimisation sessions"
+            }
+          }
+        },
+        {
+          "id": "sortBy",
+          "options": {
+            "sort": [
+              {
+                "field": "started_ms"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "type": "table",
+      "title": "⏱️ Every screen: how long until it is usable?",
+      "description": "Answers: which screens are fast enough in the After session, and how each moved since Before. Slowest first. A blank cell means that screen was not measured in that session.",
+      "gridPos": {
+        "x": 0,
+        "y": 21,
+        "w": 18,
+        "h": 10
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "instant": true,
+          "range": false,
+          "format": "table",
+          "expr": "max by (screen) (last_over_time(perf_usable_ms{project=\"$project\", module=\"$module\", environment=\"$env\", session=\"$after\", stat=\"p50\", mode=\"cold\"}[30d]))"
+        },
+        {
+          "refId": "B",
+          "instant": true,
+          "range": false,
+          "format": "table",
+          "expr": "max by (screen) (last_over_time(perf_usable_ms{project=\"$project\", module=\"$module\", environment=\"$env\", session=\"$after\", stat=\"p95\", mode=\"cold\"}[30d]))"
+        },
+        {
+          "refId": "C",
+          "instant": true,
+          "range": false,
+          "format": "table",
+          "expr": "max by (screen) (last_over_time(perf_runs{project=\"$project\", module=\"$module\", environment=\"$env\", session=\"$after\", result=\"ok\", mode=\"cold\"}[30d]))"
+        },
+        {
+          "refId": "D",
+          "instant": true,
+          "range": false,
+          "format": "table",
+          "expr": "max by (screen) (last_over_time(perf_runs{project=\"$project\", module=\"$module\", environment=\"$env\", session=\"$after\", result=\"failed\", mode=\"cold\"}[30d]))"
+        },
+        {
+          "refId": "E",
+          "instant": true,
+          "range": false,
+          "format": "table",
+          "expr": "max by (screen) (last_over_time(perf_usable_ms{project=\"$project\", module=\"$module\", environment=\"$env\", session=\"$before\", stat=\"p50\", mode=\"cold\"}[30d]))"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "merge",
+          "options": {}
+        },
+        {
+          "id": "calculateField",
+          "options": {
+            "mode": "binary",
+            "alias": "Verdict",
+            "binary": {
+              "left": "Value #B",
+              "operator": "-",
+              "right": "3000"
+            },
+            "replaceFields": false
+          }
+        },
+        {
+          "id": "calculateField",
+          "options": {
+            "mode": "binary",
+            "alias": "Change",
+            "binary": {
+              "left": "Value #A",
+              "operator": "-",
+              "right": "Value #E"
+            },
+            "replaceFields": false
+          }
+        },
+        {
+          "id": "calculateField",
+          "options": {
+            "mode": "binary",
+            "alias": "Change %",
+            "binary": {
+              "left": "Change",
+              "operator": "/",
+              "right": "Value #E"
+            },
+            "replaceFields": false
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true
+            },
+            "indexByName": {
+              "screen": 0,
+              "Value #E": 1,
+              "Value #A": 2,
+              "Change": 3,
+              "Change %": 4,
+              "Value #B": 5,
+              "Verdict": 6,
+              "Value #C": 7,
+              "Value #D": 8
+            },
+            "renameByName": {
+              "screen": "Screen",
+              "Value #E": "Before: typical",
+              "Value #A": "After: typical",
+              "Value #B": "After: slow day",
+              "Value #C": "Runs",
+              "Value #D": "Failed"
+            }
+          }
+        }
+      ],
+      "options": {
+        "showHeader": true,
+        "cellHeight": "md",
+        "enablePagination": true,
+        "footer": {
+          "show": false,
+          "enablePagination": true
+        },
+        "sortBy": [
+          {
+            "displayName": "After: slow day",
+            "desc": true
+          }
+        ]
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left",
+            "filterable": true
+          },
+          "unit": "none"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": ".*: typical"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "ms"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "special",
+                    "options": {
+                      "match": "null+nan",
+                      "result": {
+                        "text": "not measured",
+                        "color": "transparent",
+                        "index": 9
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "After: slow day"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "ms"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-background",
+                  "mode": "basic"
+                }
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "red",
+                      "value": 3000
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "special",
+                    "options": {
+                      "match": "null+nan",
+                      "result": {
+                        "text": "not measured",
+                        "color": "transparent",
+                        "index": 9
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "custom.width",
+                "value": 120
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Verdict"
+            },
+            "properties": [
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "range",
+                    "options": {
+                      "from": -100000000,
+                      "to": 0,
+                      "result": {
+                        "text": "✅ Fast enough",
+                        "color": "green",
+                        "index": 0
+                      }
+                    }
+                  },
+                  {
+                    "type": "range",
+                    "options": {
+                      "from": 0.0001,
+                      "to": 100000000,
+                      "result": {
+                        "text": "❌ Too slow",
+                        "color": "red",
+                        "index": 1
+                      }
+                    }
+                  },
+                  {
+                    "type": "special",
+                    "options": {
+                      "match": "null+nan",
+                      "result": {
+                        "text": "not measured",
+                        "color": "transparent",
+                        "index": 9
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "custom.width",
+                "value": 140
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Change"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "ms"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "text",
+                      "value": -1
+                    },
+                    {
+                      "color": "red",
+                      "value": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "0": {
+                        "text": "no change",
+                        "index": 0
+                      }
+                    }
+                  },
+                  {
+                    "type": "special",
+                    "options": {
+                      "match": "null+nan",
+                      "result": {
+                        "text": "not measured",
+                        "color": "transparent",
+                        "index": 9
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "custom.width",
+                "value": 110
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Change %"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percentunit"
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "text",
+                      "value": -0.0001
+                    },
+                    {
+                      "color": "red",
+                      "value": 0.0001
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "special",
+                    "options": {
+                      "match": "null+nan",
+                      "result": {
+                        "text": "not measured",
+                        "color": "transparent",
+                        "index": 9
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "custom.width",
+                "value": 100
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "Runs|Failed"
+            },
+            "properties": [
+              {
+                "id": "decimals",
+                "value": 0
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Screen"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 180
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Runs"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 70
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Failed"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 70
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Before: typical"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 135
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "After: typical"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 130
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "🎯 Screens hitting the 3 s goal (After)",
+      "description": "Answers: how many screens are fast enough in the After session, out of how many it measured. Fast enough = slow-day wait within 3 s.",
+      "gridPos": {
+        "x": 18,
+        "y": 21,
+        "w": 6,
+        "h": 10
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "instant": true,
+          "range": false,
+          "legendFormat": "fast enough",
+          "expr": "count(max by (screen) (last_over_time(perf_usable_ms{project=\"$project\", module=\"$module\", environment=\"$env\", session=\"$after\", stat=\"p95\", mode=\"cold\"}[30d])) <= 3000) or vector(0)"
+        },
+        {
+          "refId": "B",
+          "instant": true,
+          "range": false,
+          "legendFormat": "screens measured",
+          "expr": "count(max by (screen) (last_over_time(perf_usable_ms{project=\"$project\", module=\"$module\", environment=\"$env\", session=\"$after\", stat=\"p95\", mode=\"cold\"}[30d])))"
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "none",
+        "graphMode": "none",
+        "textMode": "value_and_name",
+        "orientation": "horizontal"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "text"
+          }
+        },
+        "overrides": []
+      }
+    }
+  ]
+}
